@@ -4,6 +4,7 @@ Nazariy fizika kurslarining interaktiv dars sayti, özbek (isloh qilingan lotin 
 
 Sayt: https://yovkochevpakhlavon.github.io/TheoreticalPhysics/
 
+- `index.html`, `kirish/`: 3D kiriş. Maydondagi uçta eşik fanlarga olib kiradi.
 - `kvant/`: kvant mexanikasi, 15 ta mavzu. Har birida hayotiy sahnalar, qiymatlari özgaradigan aniq modellar, maʼruza matni, masalalar va savollar bor.
 - Mexanika va elektrodinamika bölimlari tayyorlanmoqda.
 
@@ -15,6 +16,7 @@ Muallif: Yovqoçev Pahlavon
 
 An interactive teaching site for theoretical physics courses, in Uzbek and English.
 
+- `index.html`, `kirish/`: the 3D entrance, a square with a door to each subject.
 - `kvant/`: quantum mechanics, 15 topics, each with scenes from everyday life, exact models with adjustable values, the lecture, problems and questions.
 - Mechanics and electrodynamics are in preparation.
 
