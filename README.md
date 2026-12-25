@@ -7,7 +7,7 @@ Sayt: https://yovkochevpakhlavon.github.io/TheoreticalPhysics/
 - `index.html`, `kirish/`: 3D kiriş. Maydondagi uçta eşik fanlarga olib kiradi.
 - `kvant/`: kvant mexanikasi, 15 ta mavzu. Har birida hayotiy sahnalar, qiymatlari özgaradigan aniq modellar, maʼruza matni, masalalar va savollar bor.
 - `elektro/`: elektrodinamika, 25 ta mavzu, xuddi şu tartibda.
-- Mexanika bölimi tayyorlanmoqda.
+- `mexanika/`: nazariy mexanika, 26 ta mavzu, xuddi şu tartibda.
 
 Muallif: Yovqoçev Pahlavon
 
@@ -20,7 +20,7 @@ An interactive teaching site for theoretical physics courses, in Uzbek and Engli
 - `index.html`, `kirish/`: the 3D entrance, a square with a door to each subject.
 - `kvant/`: quantum mechanics, 15 topics, each with scenes from everyday life, exact models with adjustable values, the lecture, problems and questions.
 - `elektro/`: electrodynamics, 25 topics, built the same way.
-- Mechanics is in preparation.
+- `mexanika/`: theoretical mechanics, 26 topics, built the same way.
 
 The pages are static and need no installation: download the repository and open `index.html`.
 
