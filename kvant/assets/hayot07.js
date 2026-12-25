@@ -1,18 +1,8 @@
 /* 7-mavzu, birinçi qatlam: hayotiy sahnalar */
 (function(){
-const {$,t,F}=K,A=ATLAS,pi=Math.PI,rnd=Math.random,UI='Commissioner,system-ui,sans-serif';
-const say=(g,s,x,y,o={})=>{g.font=`${o.b?650:500} ${o.s||15}px ${UI}`;g.textAlign=o.a||'left';g.fillStyle=o.c||'#1a1440';g.fillText(s,x,y);g.textAlign='left'};
+const {$,t,F}=K,A=RANG,pi=Math.PI,rnd=Math.random,UI='Commissioner,system-ui,sans-serif';
+const say=(g,s,x,y,o={})=>{g.font=`${o.b?650:500} ${o.s||15}px ${UI}`;g.textAlign=o.a||'left';g.fillStyle=o.c||'#efedff';g.fillText(s,x,y);g.textAlign='left'};
 const big=x=>{const e=Math.floor(x),m=10**(x-e);return `${F(m,0)}·10<sup>${String(e)}</sup>`};
-/* ===== sarlavha: atlas ustidan yugurayotgan tölqin ===== */
-(function(){
- const seg=[{w:.34,V:2.4}],W=9,mk=()=>new QM.Packet({x0:-34,x1:34,dx:.04,E:1.6,sigma:1.25,xc:-7.4,segs:seg,mu:1});let P=mk(),wait=0,acc=0;
- if(K.still)while(P.t*P.v<12)P.step(5);
- const cv=K.canvas($('#band'),(g,w,h)=>{const at=u=>{const i=Math.round((u*2*W-W-P.x0)/P.dx);return[P.re[i],P.im[i]]};
-  IKAT(g,0,0,w,h,u=>{const z=at(u);return Math.min(1,Math.hypot(z[0],z[1])*1.28)},u=>{const z=at(u);return Math.atan2(z[1],z[0])},[A.qirmizi,A.oq,A.zar,A.nil,A.oq],{step:w<700?3:4,seed:3});
-  const x=(W)/(2*W)*w,b=Math.max(14,.34/(2*W)*w);for(let y=0,k=0;y<h;y+=9,k++){g.fillStyle=k&1?A.tun:A.oq;g.fillRect(x,y,b,9)}g.fillStyle=A.tun;g.fillRect(x-3,0,3,h);g.fillRect(x+b,0,3,h)});
- if(!K.still)K.loop(cv,dt=>{if(P.t*P.v>16.5){wait+=dt;if(wait>.5){P=mk();wait=0}}else{acc+=dt*2.7/P.v/P.dt;const n=Math.min(12,Math.floor(acc));acc-=n;P.step(n)}cv.draw()});
- $('#band').addEventListener('click',()=>{P=mk();wait=0});
-})();
 /* ===== 1-sahna: tepalik ===== */
 (function(){
  const V0=2,W=5.8,SG=.9;let who='e',P=null,ball=null,fin=null,hits=[],N=0,ok=0,flash=null,q=[],wasStill=K.still;
@@ -29,21 +19,21 @@ const big=x=>{const e=Math.floor(x),m=10**(x-e);return `${F(m,0)}·10<sup>${Stri
   $('#h1-fill').style.width=(N?100*ok/N:0)+'%';$('#h1-mark').style.left=c.g+'%';
   $('#h1-why').innerHTML=!e?t(`Tennis topi uçun ham ötiş ehtimolligi nolga teng emas. Lekin bu sonda verguldan keyin taxminan ${big(Math.log10(-QM.ballLgT(c.f/100)))} ta nol turadi. Olam yaralganidan beri otsangiz ham, top qaytaveradi.`,`Even for a tennis ball the chance is not exactly zero. But it is a decimal with about ${big(Math.log10(-QM.ballLgT(c.f/100)))} zeros before its first digit. Throw since the beginning of the universe and the ball will still come back.`)
    :N>=100?t(`Hisob böyiça ehtimollik ${F(100*final().T,0)} %, sizda ${F(100*ok/N,0)} % çiqdi. Har bir elektron qayerda paydo bölişini oldindan bilib bölmaydi, lekin yuztasining natijasini aytsa böladi.`,`The calculation gives ${F(100*final().T,0)} %; you got ${F(100*ok/N,0)} %. Nobody can tell where a single electron will turn up, but the result for a hundred can be predicted.`)
-   :t('Avval taxmin qiling, keyin 100 marta oting. Yoyilgan naqş elektronning qayerda topiliş ehtimolini körsatadi, nuqta esa u haqiqatan topilgan joy.','Make a guess first, then throw 100 times. The woven cloud shows where the electron may be found; the dot is where it actually turned up.')}
+   :t('Avval taxmin qiling, keyin 100 marta oting. Yoyilgan naqş elektronning qayerda topiliş ehtimolini körsatadi, nuqta esa u haqiqatan topilgan joy.','Make a guess first, then throw 100 times. The cloud of dots shows where the electron may be found; the dot is where it actually turned up.')}
  const one=()=>{if(q.length)return;if(who==='b'){ball={x:-W+.4,d:1,t:0};if(K.still){ball=null;add(-W+.6,false);tell()}}else if(K.still){add(...pick());tell()}else{P=mk();flash=null}cv.draw()};
  const many=()=>{P=ball=null;for(let i=0;i<100;i++)q.push(who==='b'?[-W+.3+rnd()*3.2,false]:pick());if(K.still){q.forEach(z=>add(...z));q=[];tell()}cv.draw()};
  K.btns('#h1-btn',[['Otiş','Throw',one],['100 marta otiş','Throw 100 times',many],['Tozalaş','Clear',clear]]);
  const cv=K.canvas($('#h1'),(g,w,h)=>{const L=who==='e'?wide():1.1,l=-W,r=L+W,X=x=>(x-l)/(r-l)*w,gr=h-46,Ht=gr-52,V=x=>x<0||x>L?0:Math.sin(pi*x/L)**2,yE=gr-Ht*c.f/100;
-  g.fillStyle=A.zar;g.fillRect(0,0,w,h);
+  
   /* tepalik va yer */
-  for(let x=0,i=0;x<w;x+=3,i++){const v=V(l+x/w*(r-l)),y=gr-Ht*v+(v>.02?((i*37)%7-3)*.9:0);g.fillStyle=i&1?'#0b6f52':A.zumrad;g.fillRect(x,y,3,h-y);if(v>.12){g.fillStyle=A.oq;g.globalAlpha=.85;g.fillRect(x,gr-Ht*v*.46+((i*17)%5)*2,3,Ht*v*.09);g.globalAlpha=1;g.fillStyle=A.qirmizi;g.fillRect(x,gr-Ht*v*.24+((i*29)%5)*2,3,Ht*v*.12)}}
-  g.setLineDash([7,6]);g.strokeStyle='#1a1440';g.lineWidth=1.6;g.beginPath();g.moveTo(0,yE);g.lineTo(w,yE);g.stroke();g.setLineDash([]);
+  const tp=()=>{g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+2;x+=2)g.lineTo(x,gr-Ht*V(l+x/w*(r-l)));g.lineTo(w,h)};const gd=g.createLinearGradient(0,gr-Ht,0,h);gd.addColorStop(0,'#6a5fd0');gd.addColorStop(1,'#241f5a');tp();g.fillStyle=gd;g.fill();g.beginPath();for(let x=0;x<=w+2;x+=2)g.lineTo(x,gr-Ht*V(l+x/w*(r-l)));g.strokeStyle='#a5a0d4';g.lineWidth=2.5;g.stroke();
+  g.setLineDash([7,6]);g.strokeStyle='#efedff99';g.lineWidth=1.6;g.beginPath();g.moveTo(0,yE);g.lineTo(w,yE);g.stroke();g.setLineDash([]);
   say(g,w<600?t('kuçi yetadigan balandlik','as high as it can climb'):t('turtki kuçi yetadigan balandlik','as high as the push can take it'),12,yE-9,{s:14});
   /* topilgan joylar */
   const bw=9,cols={};let mx=1;for(const p of hits){const k=Math.round(X(p.x)/bw);cols[k]=(cols[k]||0)+1;mx=Math.max(mx,cols[k])}const st=Math.min(8,(gr-60)*.62/mx),cc={};
-  for(const p of hits){const k=Math.round(X(p.x)/bw);cc[k]=(cc[k]||0)+1;const base=gr-Ht*V(p.x);g.fillStyle=p.s?A.qirmizi:A.nil;g.beginPath();g.arc(k*bw,base-cc[k]*st+st/2,Math.max(1.6,Math.min(4,st/2+.4)),0,7);g.fill()}
-  if(P){const M=.62,am=x=>{const i=Math.round((x-P.x0)/P.dx);return Math.hypot(P.re[i],P.im[i])*M*1.45},fa=x=>{const i=Math.round((x-P.x0)/P.dx);return Math.atan2(P.im[i],P.re[i])},hh=Math.min(150,2*Math.min(yE-20,gr-yE+34));IKAT(g,0,yE-hh/2,w,hh,u=>am(l+u*(r-l)),u=>fa(l+u*(r-l)),[null,A.tun,A.qirmizi,A.oq,A.nil],{step:3,seed:5})}
-  if(flash){g.strokeStyle='#1a1440';g.lineWidth=2.5;for(let k=0;k<8;k++){const a=k*pi/4,z=8+flash.t*60;g.beginPath();g.moveTo(X(flash.x)+Math.cos(a)*z,yE+Math.sin(a)*z);g.lineTo(X(flash.x)+Math.cos(a)*(z+9),yE+Math.sin(a)*(z+9));g.stroke()}g.fillStyle=flash.s?A.qirmizi:A.nil;g.beginPath();g.arc(X(flash.x),yE,7,0,7);g.fill()}
+  for(const p of hits){const k=Math.round(X(p.x)/bw);cc[k]=(cc[k]||0)+1;const base=gr-Ht*V(p.x);g.fillStyle=p.s?A.qirmizi:A.osmon;g.beginPath();g.arc(k*bw,base-cc[k]*st+st/2,Math.max(1.6,Math.min(4,st/2+.4)),0,7);g.fill()}
+  if(P){const M=.62,am=x=>{const i=Math.round((x-P.x0)/P.dx);return Math.hypot(P.re[i],P.im[i])*M*1.45},fa=x=>{const i=Math.round((x-P.x0)/P.dx);return Math.atan2(P.im[i],P.re[i])},hh=Math.min(150,2*Math.min(yE-20,gr-yE+34));NUQTA.yol(g,0,yE-hh/2,w,hh,u=>am(l+u*(r-l)),u=>fa(l+u*(r-l)))}
+  if(flash){g.strokeStyle='#efedff';g.lineWidth=2.5;for(let k=0;k<8;k++){const a=k*pi/4,z=8+flash.t*60;g.beginPath();g.moveTo(X(flash.x)+Math.cos(a)*z,yE+Math.sin(a)*z);g.lineTo(X(flash.x)+Math.cos(a)*(z+9),yE+Math.sin(a)*(z+9));g.stroke()}g.fillStyle=flash.s?A.qirmizi:A.osmon;g.beginPath();g.arc(X(flash.x),yE,7,0,7);g.fill()}
   if(who==='b'&&!q.length){const b=ball||{x:-W+.7},R=15,px=X(b.x),py=gr-Ht*V(b.x)-R,dx=.02,sl=(V(b.x+dx)-V(b.x-dx))*Ht/((X(dx)-X(-dx))),nx=-sl/Math.hypot(1,sl);const cx=px+nx*R*(V(b.x)>0?1:0),cy=py;g.save();g.translate(cx,cy);g.rotate((X(b.x)-X(-W))/R);g.fillStyle='#d9ee4a';g.beginPath();g.arc(0,0,R,0,7);g.fill();g.strokeStyle='#1a1440';g.lineWidth=2;g.stroke();g.strokeStyle='#fff';g.lineWidth=2.5;for(const s of[-1,1]){g.beginPath();g.arc(s*R*1.25,0,R*.85,s>0?pi*.72:-pi*.28,s>0?pi*1.28:pi*.28);g.stroke()}g.restore()}
   say(g,t('bu tomon','this side'),12,h-16,{c:'#fff',s:14});say(g,t('narigi tomon','far side'),w-12,h-16,{c:'#fff',s:14,a:'right'})});
  K.loop(cv,dt=>{if(q.length){for(let i=0;i<2&&q.length;i++)add(...q.pop());tell();cv.draw();return}
@@ -69,8 +59,8 @@ const big=x=>{const e=Math.floor(x),m=10**(x-e);return `${F(m,0)}·10<sup>${Stri
  const cv=K.canvas($('#h2'),(g,w,h)=>{const gap=w<600?5:16,cw=(w-gap*9)/8,top=26,ft=top+46,fh=Math.min(96,h*.3),ox=10+(c.a-3)/3*52,base=ft+fh+ox,b=bits();
   for(let i=0;i<8;i++){const x=gap+i*(cw+gap),r=read(i),wrong=r!==b[i],R=(X,Y,W2,H2,f)=>{g.fillStyle=f;g.fillRect(X,Y,W2,H2)};
    R(x,top,cw,26,'#8f9bf0');R(x,top+26,cw,20,'#4454d6');R(x,ft,cw,fh,A.tun);
-   for(let y=0;y<ox;y+=3)R(x,ft+fh+y,cw,3,(y/3)&1?'#fff':'#dfe3ff');
-   R(x,base,cw,44,'#1a2478');
+   for(let y=0;y<ox;y+=3)R(x,ft+fh+y,cw,3,(y/3)&1?'#fff':'#d6d2f5');
+   R(x,base,cw,44,'#1b1646');
    const nx=cw<60?3:4,ny=NE/nx,rr=Math.min(cw/nx,fh/ny)*.3;for(let k=0;k<NE;k++){const p=pos[i][k],X0=x+cw*((k%nx)+.5)/nx,y1=ft+fh*(Math.floor(k/nx)+.5)/ny,y0=base+22;if(p<=.02&&b[i]===1)continue;g.globalAlpha=p<.02?.28:1;g.fillStyle=A.zar;g.beginPath();g.arc(X0,y0+(y1-y0)*p,rr,0,7);g.fill();g.globalAlpha=1}
    g.font=`700 ${cw<60?24:32}px ${UI}`;g.textAlign='center';g.fillStyle=wrong?A.zar:'#fff';g.fillText(r,x+cw/2,base+44+(cw<60?32:40));if(wrong){g.strokeStyle=A.zar;g.lineWidth=3;g.strokeRect(x-1,top-1,cw+2,base+44-top+2)}g.textAlign='left'}
   say(g,t('elektron saqlanadigan kataklar','cells that store electrons'),gap,17,{c:'#fff',s:14});if(w>700)say(g,t('oq yöl: himoya qatlami','white band: the protective layer'),w-gap,17,{c:'#fff',s:14,a:'right'})});
@@ -86,7 +76,7 @@ const big=x=>{const e=Math.floor(x),m=10**(x-e);return `${F(m,0)}·10<sup>${Stri
   $('#h3-why').textContent=on?t('Protonlar bir-birini itaradi va yadro ölçamidan ming marta uzoqda töxtaşi kerak edi. Tunnel effekti tufayli ular qolgan masofadan ham ötib keta oladi, natijada yadrolar birlaşib energiya ajraladi.','Protons repel each other and should stop a thousand nuclear sizes apart. Tunnelling lets them cross the remaining distance, the nuclei fuse and energy is released.'):t('Tunnel effekti bölmasa, protonlar yarim yölda qaytadi. 15 million daraja ham yetmaydi: klassik fizikaga köra 10 milliard daraja atrofida harorat kerak edi. Quyoş yonmaydi.','Without tunnelling the protons turn back half-way. Even 15 million degrees is not enough: classical physics would need around 10 billion. The Sun does not shine.');cv.draw()}
  let J=Float32Array.from({length:720},(_,i)=>Math.sin(i*12.9898)*43758.5453%1);
  const cv=K.canvas($('#h3'),(g,w,h)=>{const sm=w<640,cx=sm?w/2:w*.27,cy=sm?h*.3:h/2,R=Math.min(sm?h*.2:h*.272,w*.2),L=lum*(.55+.45*Math.min(1.6,(QM.sun(c.T).rate/QM.sun(15).rate)**.3)),mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join()})`,k=Math.min(1,lum);
-  g.fillStyle='#250711';g.fillRect(0,0,w,h);
+  
   /* atlas nurlar */
   const cols=[mix([52,18,28],[181,18,62],k),mix([44,16,24],[247,189,42],k),mix([38,14,20],[255,255,255],k),mix([34,12,18],[239,111,143],k)],ext=[1.75,1.42,1.16,.72];
   for(let q=0;q<4;q++){g.strokeStyle=cols[q];g.lineWidth=2*pi*R*ext[q]/360*1.25;for(let i=0;i<360;i++){const a=i*pi/180,wv=.5+.5*Math.cos(i*pi/180*24+(q&1?pi:0)-ph*.9),r=R*(q<3?1+(ext[q]-1)*(.45+.55*wv)*L:ext[q]*(.9+.1*wv))*(1+J[(i*3+q*91)%720]*.03);g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);g.stroke()}}
@@ -96,7 +86,7 @@ const big=x=>{const e=Math.floor(x),m=10**(x-e);return `${F(m,0)}·10<sup>${Stri
   const half=(x1-x0)/2-rp-8,stop=half*.34,d=boom>0?rp*.55:Math.abs(pr)*half<0?0:pr<0?half+(stop-half)*(1+pr):on&&n%2===1?stop*(1-pr)+rp*.55*pr:stop+(half-stop)*pr;
   if(boom>0){g.strokeStyle=A.zar;g.lineWidth=3;const e=1-boom;for(let i=0;i<20;i++){const a=i*pi/10,u=rp+e*hh*.6;g.globalAlpha=boom;g.beginPath();g.moveTo(m+Math.cos(a)*u,y+Math.sin(a)*u);g.lineTo(m+Math.cos(a)*(u+14),y+Math.sin(a)*(u+14));g.stroke()}g.globalAlpha=1}
   if(boom<=0){g.setLineDash([3,6]);g.strokeStyle='rgba(255,255,255,.5)';g.beginPath();g.moveTo(m-stop,y-hh+22);g.lineTo(m-stop,y+hh-14);g.moveTo(m+stop,y-hh+22);g.lineTo(m+stop,y+hh-14);g.stroke();g.setLineDash([])}
-  for(const s of[-1,1]){g.fillStyle=A.zar;g.beginPath();g.arc(m+s*d,y,rp,0,7);g.fill();g.fillStyle='#250711';g.font=`700 ${rp*1.2}px ${UI}`;g.textAlign='center';g.fillText('+',m+s*d,y+rp*.42);g.textAlign='left'}
+  for(const s of[-1,1]){g.fillStyle=A.zar;g.beginPath();g.arc(m+s*d,y,rp,0,7);g.fill();g.fillStyle='#1b1646';g.font=`700 ${rp*1.2}px ${UI}`;g.textAlign='center';g.fillText('+',m+s*d,y+rp*.42);g.textAlign='left'}
   say(g,t('markazda ikkita proton','two protons at the centre'),x0+10,y-hh+17,{c:'#fff',s:13.5})});
  K.loop(cv,dt=>{ph+=dt*(lum>.02?1:0);const G=on;lum+=(G-lum)*Math.min(1,dt*1.6);if(boom>0){boom-=dt*1.1;if(boom<=0){pr=-1;n++}}else{const sp=pr<0?(.35+.9*Math.abs(pr)):on&&n%2===1?2.6:.45+.8*pr;pr+=dt*sp;if(pr>=1){if(on&&n%2===1)boom=1;else{pr=-1;n++}}}cv.draw()});
  K.onLang(upd);

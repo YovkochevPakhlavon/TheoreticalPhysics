@@ -1,8 +1,6 @@
 /* 3-mavzu, birinçi qatlam: hayotiy sahnalar */
 (function(){
-const {$,t,F,css,say,rej}=K,A=ATLAS,pi=Math.PI,rnd=Math.random;
-/* sarlavha: ikki tirqiş manzarasi */
-(function(){let ph=0;const cv=K.canvas($('#band'),(g,w,h)=>{IKAT(g,0,0,w,h,u=>{const x=(u-.5)*2;return .04+.96*Math.exp(-((x/.52)**2))*Math.cos(x*(w<700?9:15))**2},u=>u*(w<700?30:70)+ph,[A.qirmizi,A.zar,A.oq,A.nil,A.tun],{step:w<700?3:4,seed:8})});if(!K.still)K.loop(cv,dt=>{ph-=dt*1.2;cv.draw()})})();
+const {$,t,F,css,say,rej}=K,A=RANG,pi=Math.PI,rnd=Math.random;
 /* ===== 1-sahna: ikki eşik ===== */
 (function(){
  let md='b',eye=0,q=0,fly=[],H=new Array(46).fill(0),N=0,hits=[],ph=0,fr=0;const D=.17,kk=58,XW=.38,XS=.86; // eşiklar oraliği va ekran, balandlik ulişida
@@ -21,19 +19,19 @@ const {$,t,F,css,say,rej}=K,A=ATLAS,pi=Math.PI,rnd=Math.random;
    :N<40?t('Elektron ekranda töpdek bitta nuqta qoldiradi. Köproq oting va nuqtalar qayerga yiğilişiga qarang.','An electron leaves one dot, just like a ball. Send more and watch where the dots gather.')
    :t('Har bir elektron bitta nuqta qoldirdi, lekin nuqtalar suvdagidek yöl-yöl bölib yiğildi. Elektronlar bittadan uçsa ham şunday böladi.','Each electron left a single dot, yet the dots gather in stripes, just like the water. This happens even when the electrons fly one by one.')}
  let img=null,ic=document.createElement('canvas');
- const cv=K.canvas($('#q1'),(g,w,h)=>{const xw=w*XW,xs=w*XS,Y=y=>h/2+y*h,dr=h*.055,R=(xs-xw)/h/1.05;g.fillStyle='#ffc421';g.fillRect(0,0,w,h);
+ const cv=K.canvas($('#q1'),(g,w,h)=>{const xw=w*XW,xs=w*XS,Y=y=>h/2+y*h,dr=h*.055,R=(xs-xw)/h/1.05;
   if(md==='w'){const s=5,W=Math.ceil(xs/s),Hh=Math.ceil(h/s);ic.width=W;ic.height=Hh;const x=ic.getContext('2d'),im=x.createImageData(W,Hh);for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const X=i*s,yy=(j*s-h/2)/h;let v;if(X<xw)v=Math.cos(kk*(X/h/R)*.55-ph)*.8;else{const dx=(X-xw)/h/R,a=Math.hypot(dx,yy-D),b=Math.hypot(dx,yy+D);v=(Math.cos(kk*a-ph)/Math.sqrt(a+.05)+Math.cos(kk*b-ph)/Math.sqrt(b+.05))*.42}
-    const o=4*(j*W+i),u=Math.max(-1,Math.min(1,v));im.data[o]=u>0?255*(1-u*.0):35+(1+u)*220;im.data[o+1]=u>0?196+u*59:(1+u)*140+56;im.data[o+2]=u>0?33+u*222:33+(-u)*180;im.data[o+3]=255}x.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(ic,0,0,W*s,Hh*s)}
+    const o=4*(j*W+i),u=Math.max(-1,Math.min(1,v));const z=u*Math.abs(u)**.2;im.data[o]=u>0?15+240*z:15+64*-z;im.data[o+1]=u>0?11+107*z:11+209*-z;im.data[o+2]=u>0?46+122*z:46+209*-z;im.data[o+3]=255}x.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(ic,0,0,W*s,Hh*s)}
   /* devor */
-  g.fillStyle=A.tun;const e1=Y(-D),e2=Y(D);g.fillRect(xw-7,0,14,e1-dr);g.fillRect(xw-7,e1+dr,14,e2-e1-2*dr);g.fillRect(xw-7,e2+dr,14,h-e2-dr);
+  g.fillStyle='#7d74d8';const e1=Y(-D),e2=Y(D);g.fillRect(xw-7,0,14,e1-dr);g.fillRect(xw-7,e1+dr,14,e2-e1-2*dr);g.fillRect(xw-7,e2+dr,14,h-e2-dr);
   if(md==='e'&&eye){for(const y of[e1,e2]){g.fillStyle='#ffffffaa';g.beginPath();g.moveTo(xw+4,y);g.lineTo(xw+44,y-24);g.lineTo(xw+44,y+24);g.fill()}g.fillStyle='#fff';g.beginPath();g.ellipse(xw+62,h/2,17,10,0,0,7);g.fill();g.strokeStyle=A.tun;g.lineWidth=2.5;g.stroke();g.fillStyle=A.tun;g.beginPath();g.arc(xw+59,h/2,5,0,7);g.fill()}
   /* ekran */
-  g.fillStyle='#fff';g.fillRect(xs,0,w-xs,h);g.fillStyle=A.tun;g.fillRect(xs-2,0,4,h);const c=md==='b'?A.qirmizi:A.nil;
-  if(md==='w'){g.fillStyle=A.nil;g.beginPath();g.moveTo(xs,0);for(let y=0;y<=h;y+=2)g.lineTo(xs+2+(w-xs-14)*wv((y-h/2)/h),y);g.lineTo(xs,h);g.fill()}
+  g.fillStyle='#1b1646';g.fillRect(xs,0,w-xs,h);g.fillStyle='#efedff';g.fillRect(xs-1,0,2,h);const c=md==='b'?A.qirmizi:A.osmon;
+  if(md==='w'){g.fillStyle=A.osmon;g.beginPath();g.moveTo(xs,0);for(let y=0;y<=h;y+=2)g.lineTo(xs+2+(w-xs-14)*wv((y-h/2)/h),y);g.lineTo(xs,h);g.fill()}
   else{const M=Math.max(8,...H);g.globalAlpha=.35;g.fillStyle=c;H.forEach((n,i)=>{g.fillRect(xs+2,i*h/46+.5,(w-xs-10)*n/M,h/46-1)});g.globalAlpha=1;for(const[y,u]of hits){g.beginPath();g.arc(xs+8+u*(w-xs-16),Y(y),md==='b'?3.6:2.4,0,7);g.fill()}}
   /* manba va uçayotganlar */
-  if(md!=='w'){g.fillStyle=A.tun;g.beginPath();g.roundRect(-8,h/2-24,38,48,8);g.fill();for(const f of fly){const p=f.p,x0=30,Xb=xw,yb=Y(f.d);let x,y;if(p<1){x=x0+(Xb-x0)*p;y=h/2+(yb-h/2)*p}else{x=Xb+(xs-Xb)*(p-1);y=yb+(Y(f.y)-yb)*(p-1)}
-    if(md==='e'&&!eye){if(!f.w)continue;const n=(p<1?0:p-1)*(xs-xw)*1.1;if(p<1){g.strokeStyle=A.nil;g.lineWidth=2;for(let i=-2;i<=2;i++){g.globalAlpha=.75-.25*Math.abs(i);g.beginPath();g.moveTo(x+i*7,h/2-h*.27);g.lineTo(x+i*7,h/2+h*.27);g.stroke()}}else{g.save();g.beginPath();g.rect(xw+7,0,xs-xw-9,h);g.clip();g.strokeStyle=A.nil;g.lineWidth=2;for(const yy of[e1,e2])for(let i=0;i<4;i++){const r=n-i*8;if(r>0){g.globalAlpha=.65*(1-i/4);g.beginPath();g.arc(xw,yy,r,-pi/2,pi/2);g.stroke()}}g.restore()}g.globalAlpha=1}
+  if(md!=='w'){g.fillStyle='#7d74d8';g.beginPath();g.roundRect(-8,h/2-24,38,48,8);g.fill();for(const f of fly){const p=f.p,x0=30,Xb=xw,yb=Y(f.d);let x,y;if(p<1){x=x0+(Xb-x0)*p;y=h/2+(yb-h/2)*p}else{x=Xb+(xs-Xb)*(p-1);y=yb+(Y(f.y)-yb)*(p-1)}
+    if(md==='e'&&!eye){if(!f.w)continue;const n=(p<1?0:p-1)*(xs-xw)*1.1;if(p<1){g.strokeStyle=A.osmon;g.lineWidth=2;for(let i=-2;i<=2;i++){g.globalAlpha=.75-.25*Math.abs(i);g.beginPath();g.moveTo(x+i*7,h/2-h*.27);g.lineTo(x+i*7,h/2+h*.27);g.stroke()}}else{g.save();g.beginPath();g.rect(xw+7,0,xs-xw-9,h);g.clip();g.strokeStyle=A.osmon;g.lineWidth=2;for(const yy of[e1,e2])for(let i=0;i<4;i++){const r=n-i*8;if(r>0){g.globalAlpha=.65*(1-i/4);g.beginPath();g.arc(xw,yy,r,-pi/2,pi/2);g.stroke()}}g.restore()}g.globalAlpha=1}
     else{g.fillStyle=c;g.beginPath();g.arc(x,y,md==='b'?8:5,0,7);g.fill();if(md==='e'&&p>.97&&p<1.12){g.fillStyle='#fff';g.beginPath();g.arc(xw,yb,15,0,7);g.fill();g.fillStyle=c;g.beginPath();g.arc(xw,yb,6,0,7);g.fill()}}}}});
  let nt=0,lw=0;K.loop(cv,dt=>{ph+=dt*7;lw-=dt;if(md==='w'){if(++fr%2)cv.draw();return}if(!q&&!fly.length)return;nt-=dt;const gap=q>60?.012:.3;while(q&&nt<=0){nt+=gap;q--;const y=rej(P(),-.48,.48);const w=lw<=0;if(w)lw=.45;fly.push({p:0,w,y,d:md==='b'?(y>0?D:-D):(rnd()<.5?D:-D)})}if(nt<0)nt=0;let ch=false;fly=fly.filter(f=>{f.p+=dt*1.9;if(f.p>=2){hit(f.y);ch=true;return false}return true});if(ch)tell();cv.draw()});
  K.onLang(()=>{tell();cv.draw()});clr();
@@ -47,11 +45,11 @@ const {$,t,F,css,say,rej}=K,A=ATLAS,pi=Math.PI,rnd=Math.random;
    :i===3?t('Bu 60 ta atomdan iborat molekula. Uning tölqini 1999-yilda juda mayda panjara yordamida haqiqatan kuzatilgan.','This is a molecule of 60 atoms. Its wave was actually observed in 1999 with a very fine grating.')
    :t('Tölqin uzunligi atomlar orasidagi masofa bilan barobar. Kristall bunday zarralar uçun tayyor panjara, uning yordamida olimlar moddaning içki tuzilişini köradi.','The wavelength equals the distance between atoms. A crystal is a ready-made grating for such particles, and scientists use it to see the inner structure of matter.')}
  const MK=[[-15,'proton','proton'],[-10,'atom','atom'],[-7,'virus','virus'],[-4,'soç tolasi','hair'],[0,'odam','person']];
- const cv=K.canvas($('#q2'),(g,w,h)=>{g.fillStyle='#250711';g.fillRect(0,0,w,h);const m=w<700?20:Math.max(40,(w-1160)/2+20),X=e=>m+(w-2*m)*(e+36)/37.5,y0=h*.6,sm=w<700;
+ const cv=K.canvas($('#q2'),(g,w,h)=>{const m=w<700?20:Math.max(40,(w-1160)/2+20),X=e=>m+(w-2*m)*(e+36)/37.5,y0=h*.6,sm=w<700;
   /* tölqin: ikat tasma */
-  const x=X(P),W=Math.max(46,(w-2*m)*.12);const bx=Math.max(m,Math.min(w-m-W,x-W/2));IKAT(g,bx,h*.12,W,h*.3,u=>.25+.7*Math.sin(pi*u),u=>u*4*pi-ph,[A.nil,A.zar,A.oq,A.qirmizi,A.tun],{step:3,seed:2});g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(bx,h*.12,W,h*.3);say(g,t('uning tölqini','its wave'),Math.max(m,Math.min(w-m-90,bx+W/2-45)),h*.12-10,{b:1,s:16,c:A.zar});
+  const x=X(P),W=Math.max(46,(w-2*m)*.12);const bx=Math.max(m,Math.min(w-m-W,x-W/2));NUQTA.yol(g,bx,h*.12,W,h*.3,u=>.25+.7*Math.sin(pi*u),u=>u*4*pi-ph);g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(bx,h*.12,W,h*.3);say(g,t('uning tölqini','its wave'),Math.max(m,Math.min(w-m-90,bx+W/2-45)),h*.12-10,{b:1,s:16,c:A.zar});
   K.line(g,[[x,h*.42],[x,y0]],{color:A.zar,w:3});K.line(g,[[m,y0],[w-m,y0]],{color:'#fff',w:3});
-  for(let e=-36;e<=1;e++)K.line(g,[[X(e),y0-(e%5?5:9)],[X(e),y0+(e%5?5:9)]],{color:'#ffffffaa',w:1.4});for(let e=-35;e<=0;e+=sm?10:5)K.text(g,`10^{${e?'−'+-e:0}}`,X(e),y0+28,{align:'center',size:15,color:'#f3cdd7',halo:0});say(g,t('metr','metres'),w-m,sm?y0-46:y0+28,{a:'right',s:14,c:'#f3cdd7'});
+  for(let e=-36;e<=1;e++)K.line(g,[[X(e),y0-(e%5?5:9)],[X(e),y0+(e%5?5:9)]],{color:'#ffffffaa',w:1.4});for(let e=-35;e<=0;e+=sm?10:5)K.text(g,`10^{${e?'−'+-e:0}}`,X(e),y0+28,{align:'center',size:15,color:'#aca7d8',halo:0});say(g,t('metr','metres'),w-m,sm?y0-46:y0+28,{a:'right',s:14,c:'#aca7d8'});
   MK.forEach(([e,a,b],k)=>{const y=y0+(sm?56+20*(k%3):58);K.line(g,[[X(e),y0+36],[X(e),y-13]],{color:'#ffffff66',w:1});say(g,t(a,b),X(e),y,{a:e>-2?'right':'center',s:sm?13.5:15})});
   if(O[i][4]){const s=X(S);g.fillStyle=A.pushti;g.beginPath();g.moveTo(s,y0-4);g.lineTo(s-9,y0-20);g.lineTo(s+9,y0-20);g.fill();const nr=Math.abs(s-x)<130;say(g,t('özining ölçami','its own size'),Math.max(m+60,Math.min(w-m-50,s)),nr?y0-26:y0-28,{a:'center',s:15,c:A.pushti});
    if(s-x>190){const ym=y0-46;K.line(g,[[x+12,ym],[s-12,ym]],{color:'#ffffff66',w:1.4,dash:[4,5]});const n=Math.round(S-P);K.text(g,t(`10^{${n}} marta`,`10^{${n}} times`),(x+s)/2,ym-8,{align:'center',size:18,color:'#fff',halo:0})}}});
@@ -68,14 +66,14 @@ const {$,t,F,css,say,rej}=K,A=ATLAS,pi=Math.PI,rnd=Math.random;
   $('#q3-why').textContent=c.D>30?t('Uzun tovuşning notasi aniq: bitta klaviş yonadi. Lekin u qaysi paytda jaranglaganini aniq aytib bölmaydi, u uzoq davom etdi.','A long sound has a definite note: one key lights up. But you cannot say exactly when it sounded, because it went on for so long.')
    :c.D>7?t('Tovuş qisqardi, vaqti aniqroq böldi. Buning evaziga nota yoyildi: qöşni klavişlar ham qatnaşyapti.','The sound is shorter and its moment more definite. In exchange the note has blurred: neighbouring keys take part too.')
    :t('Bu endi nota emas, oddiy “tiq” etgan tovuş. Qaçon jaranglagani aniq, lekin qaysi nota ekanini heç kim ayta olmaydi, hatto eng yaxşi musiqaçi ham.','This is no longer a note, just a click. We know exactly when it sounded, but nobody can say which note it was, not even the best musician.')}
- const cv=K.canvas($('#q3'),(g,w,h)=>{g.fillStyle='#ff8fab';g.fillRect(0,0,w,h);const sm=w<700,m=sm?14:Math.max(40,(w-1160)/2+20),W=w-2*m,h1=h*.42,y0=h1*.55;
+ const cv=K.canvas($('#q3'),(g,w,h)=>{const sm=w<700,m=sm?14:Math.max(40,(w-1160)/2+20),W=w-2*m,h1=h*.42,y0=h1*.55;
   /* tovuş tölqini, 600 ms oyna */
-  const p=[],N=Math.round(W*2);for(let i=0;i<=N;i++){const s=(i/N-.5)*.66,x=m+W*i/N;p.push([x,y0-h1*.4*Math.exp(-s*s/4/st()**2)*Math.sin(2*pi*s*(c.D<40?440:90))])}K.line(g,[[m,y0],[w-m,y0]],{color:'#1b165055',w:1});K.line(g,p,{color:A.nil,w:c.D<40?1.6:2});say(g,t('vaqt →','time →'),w-m,h1-2,{a:'right',s:14,c:'#1a1440'});
+  const p=[],N=Math.round(W*2);for(let i=0;i<=N;i++){const s=(i/N-.5)*.66,x=m+W*i/N;p.push([x,y0-h1*.4*Math.exp(-s*s/4/st()**2)*Math.sin(2*pi*s*(c.D<40?440:90))])}K.line(g,[[m,y0],[w-m,y0]],{color:'#efedff55',w:1});K.line(g,p,{color:A.osmon,w:c.D<40?1.6:2});say(g,t('vaqt →','time →'),w-m,h1-2,{a:'right',s:14,c:A.oq});
   if(play>=0){const x=m+W*(.5-c.D/1320*1.2+play/.66);K.line(g,[[x,8],[x,h1-14]],{color:A.qirmizi,w:3})}
   /* klaviatura */
   const wh=KEY.filter(k=>!k.b),kw=W/(sm?15:wh.length),off=sm?wh.findIndex(k=>Math.abs(k.f-440)<1)-7:0,yk=h1+26,hk=h-yk-12;let j=-off;const pos=[];for(const k of KEY){if(!k.b){pos.push([k,m+j*kw,kw]);j++}else pos.push([k,m+j*kw-kw*.3,kw*.6])}
   g.save();g.beginPath();g.rect(m,yk-24,W,h);g.clip();for(const pass of[0,1])for(const[k,x,ww]of pos)if(+k.b===pass){const a=amp(k.f)**2,H=k.b?hk*.6:hk;g.fillStyle=k.b?A.tun:'#fff';g.fillRect(x+1,yk,ww-2,H);g.globalAlpha=Math.min(1,a*1.1);g.fillStyle=A.qirmizi;g.fillRect(x+1,yk,ww-2,H);g.globalAlpha=1;g.strokeStyle=A.tun;g.lineWidth=1.6;g.strokeRect(x+.5,yk,ww-1,H)}g.restore();
-  say(g,t('qaysi klavişlar jaranglaydi','which keys sound'),m,yk-9,{b:1,s:16,c:'#1a1440'})});
+  say(g,t('qaysi klavişlar jaranglaydi','which keys sound'),m,yk-9,{b:1,s:16,c:A.oq})});
  K.loop(cv,dt=>{if(play<0)return;play+=dt;if(play>c.D/1e3*1.25+.05)play=-1;cv.draw()});K.onLang(()=>{tell();cv.draw()});
 })();
 })();

@@ -1,16 +1,8 @@
 /* 1-mavzu, birinçi qatlam: hayotiy sahnalar */
 (function(){
-const {$,t,F,G,S}=K,A=ATLAS,pi=Math.PI,rnd=Math.random,UI='Commissioner,system-ui,sans-serif',css=(c,a=1)=>`rgba(${c.join()},${a})`;
-const say=(g,s,x,y,o={})=>{g.font=`${o.b?650:500} ${o.s||15}px ${UI}`;g.textAlign=o.a||'left';g.fillStyle=o.c||'#1a1440';g.fillText(s,x,y);g.textAlign='left'};
+const {$,t,F,G,S}=K,A=RANG,pi=Math.PI,rnd=Math.random,UI='Commissioner,system-ui,sans-serif',css=(c,a=1)=>`rgba(${c.join()},${a})`;
+const say=(g,s,x,y,o={})=>{g.font=`${o.b?650:500} ${o.s||15}px ${UI}`;g.textAlign=o.a||'left';g.fillStyle=o.c||'#efedff';g.fillText(s,x,y);g.textAlign='left'};
 const J=Float32Array.from({length:720},(_,i)=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v)-.5});
-/* ===== sarlavha: isib-sovib turgan jismning spektri atlasda ===== */
-(function(){
- let ph=0;const cv=K.canvas($('#band'),(g,w,h)=>{const T=1+.28*Math.sin(ph*.5),f=u=>{const x=u*13/T+1e-3;return T**3*x**3/Math.expm1(x)/1.4214/1.28**3};
-  IKAT(g,0,0,w,h,f,u=>u*(w<700?26:46)-ph*1.7,[A.tun,A.qirmizi,A.zar,A.oq,A.nil],{step:w<700?3:4,seed:8});
-  /* körinadigan soha: 400–700 nm, jism temperaturasi örtaça 5000 K deb */
-  const b=9;for(let i=0;i<w;i+=2){const l=14387.77/(i/w*13)/5;if(l>=.4&&l<=.7){g.fillStyle=css(QM.waveRGB(l*1000));g.fillRect(i,h-b,2,b)}}});
- if(!K.still)K.loop(cv,dt=>{ph+=dt;cv.draw()});
-})();
 /* ===== 1-sahna: qizigan taqa ===== */
 (function(){
  let ph=0,cl=false;const NM=[[70,'piyoladagi çoydek','like tea in a cup'],[260,'qizigan dazmoldek','like a hot iron'],[524,'qizigan tovadek','like a very hot pan'],[1250,'temirçi oçoğidagi temirdek','like iron in a blacksmith’s fire'],[2900,'lampa tolasidek','like a lamp filament'],[4600,'salqin yulduzdek','like a cool star'],[6500,'Quyoş sirtidek','like the surface of the Sun'],[1e9,'Siriusga öxşaş issiq yulduzdek','like a hot star such as Sirius']];
@@ -29,11 +21,11 @@ const J=Float32Array.from({length:720},(_,i)=>{const v=Math.sin(i*12.9898)*43758
  const rays=(g,x,y,r,ext,cols,a)=>{g.globalAlpha=a;cols.forEach((col,q)=>{g.beginPath();for(let i=0;i<=360;i++){const an=i*pi/180,wv=.5+.5*Math.cos(an*18+(q&1?pi:0)-ph*1.2),R=r*(1+ext*(1-q*.27)*(.45+.55*wv)*(1+((i&1)?.05:0)+J[(i*2+q*90)%720]*.05));i?g.lineTo(x+Math.cos(an)*R,y+Math.sin(an)*R):g.moveTo(x+R,y)}g.closePath();g.fillStyle=col;g.fill()});g.globalAlpha=1};
  const cv=K.canvas($('#q1'),(g,w,h)=>{const sm=w<640,T=Tk(),b=QM.bbRGB(T),vis=cl?1:Math.max(0,Math.min(1,(Math.log10(b.Y)+3.6)/5)),PN=sm?[[0,0,w,h/2-3],[0,h/2+3,w,h/2-3]]:[[0,0,w/2-3,h],[w/2+3,0,w/2-3,h]];
   PN.forEach(([x,y,W,H],p)=>{g.save();g.beginPath();g.rect(x,y,W,H);g.clip();const cx=x+W/2,cy=y+H/2+8,r=Math.min(W*.2,H*.25);
-   if(!p){const c0=cl?[214,196,255]:b.rgb,dk=c0.map((v,i)=>Math.round([18,12,24][i]+(v-[18,12,24][i])*.62));g.fillStyle=cl?'#c9b8ff':'#120c18';g.fillRect(x,y,W,H);
+   if(!p){const c0=cl?[214,196,255]:b.rgb,dk=c0.map((v,i)=>Math.round([18,12,24][i]+(v-[18,12,24][i])*.62));g.fillStyle=cl?'#c9b8ff':'#0f0b2e';g.fillRect(x,y,W,H);
     if(vis>.02)rays(g,cx,cy,r*1.15,1.5*vis,cl?['#a98bff','#fff','#d5c4ff','#fff']:[css(dk),css(c0),css(dk.map((v,i)=>Math.round((v+c0[i])/2)))],cl?1:Math.min(1,vis*1.4));
-    const m=[74,70,82].map((v,i)=>Math.round(v*(1-vis)+(c0[i]*.55+255*.45)*vis));shoe(g,cx,cy,r,css(vis>.6?m.map((v,i)=>Math.round(v*.6+c0[i]*.4)):[74,70,82].map((v,i)=>Math.round(v+(c0[i]-v)*Math.min(1,vis*1.7)))),'#120c18')}
+    const m=[74,70,82].map((v,i)=>Math.round(v*(1-vis)+(c0[i]*.55+255*.45)*vis));shoe(g,cx,cy,r,css(vis>.6?m.map((v,i)=>Math.round(v*.6+c0[i]*.4)):[74,70,82].map((v,i)=>Math.round(v+(c0[i]-v)*Math.min(1,vis*1.7)))),'#0f0b2e')}
    else{const k=cl?1:.16+.84*Math.min(1,Math.log(T/293)/Math.log(6000/293));g.fillStyle=cl?css(PAL[5]):css(PAL[0]);g.fillRect(x,y,W,H);if(!cl){rays(g,cx,cy,r*1.15,.25+.75*k,[css(heat(k*.35)),css(heat(k*.55)),css(heat(k*.75))],1)}shoe(g,cx,cy,r,css(heat(k)),cl?css(PAL[4]):css(heat(k*.5)))}
-   say(g,p?t('Issiqlik kamerasi','Thermal camera'):t('Köz bilan','With the eye'),x+14,y+26,{c:cl?'#1a1440':'#fff',b:1,s:16});g.restore()})});
+   say(g,p?t('Issiqlik kamerasi','Thermal camera'):t('Köz bilan','With the eye'),x+14,y+26,{c:cl?'#0f0b2e':'#fff',b:1,s:16});g.restore()})});
  if(!K.still)K.loop(cv,dt=>{ph+=dt;cv.draw()});K.onLang(upd);
 })();
 /* ===== 2-sahna: olma daraxti ===== */
@@ -52,20 +44,20 @@ const J=Float32Array.from({length:720},(_,i)=>{const v=Math.sin(i*12.9898)*43758
  const go=()=>{if(K.still){for(let i=0;i<c.n;i++){land();for(const a of ap)if(!a.g&&i%N===N-1)a.g=1}dn.forEach(d=>d.t=3+d.r);for(const a of ap)a.g=1;dn=dn.slice(-40);tell();cv.draw()}else q=Math.min(120,q+c.n)};
  K.btns('#q2-btn',[['Otiş','Throw',go],['Tozalaş','Clear',()=>reset()]]);
  const geo=(w,h)=>({x:w*.52,y:h*.4,rx:Math.min(w*.2,190),ry:h*.31,gr:h-40}),pos=(d,G)=>{const x0=G.x+d.p[0]*G.rx,y0=G.y+d.p[1]*G.ry,H=G.gr-9-y0,g=560,tf=Math.sqrt(2*H/g),k=Math.min(d.t,tf),vx=(26+d.v*150)*(.75+.25*d.r);let x=x0+vx*k,y=y0+g/2*k*k;if(d.t>tf){const s=Math.min(1.1,d.t-tf);x+=vx*.55*(s-s*s/2.2)}return[x,Math.min(y,G.gr-9)]};
- const apple=(g,x,y,r)=>{g.fillStyle='#17103f';g.beginPath();g.arc(x,y,r+1.8,0,7);g.fill();g.fillStyle=A.qirmizi;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x-r*.35,y-r*.35,r*.24,0,7);g.fill()};
- const cv=K.canvas($('#q2'),(g,w,h)=>{const Z=geo(w,h),e=E();g.fillStyle=A.zar;g.fillRect(0,0,w,h);
-  g.fillStyle=A.zumrad;g.fillRect(0,Z.gr,w,h-Z.gr);g.fillStyle='#17103f';g.fillRect(0,Z.gr-2,w,3);
+ const apple=(g,x,y,r)=>{g.fillStyle='#2f2a72';g.beginPath();g.arc(x,y,r+1.8,0,7);g.fill();g.fillStyle=A.qirmizi;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x-r*.35,y-r*.35,r*.24,0,7);g.fill()};
+ const cv=K.canvas($('#q2'),(g,w,h)=>{const Z=geo(w,h),e=E();
+  g.fillStyle='#1d5f56';g.fillRect(0,Z.gr,w,h-Z.gr);g.fillStyle='#2f2a72';g.fillRect(0,Z.gr-2,w,3);
   const sw=Math.sin(sway*18)*sway*4;
   /* tana */
-  g.fillStyle='#17103f';g.beginPath();g.moveTo(Z.x-20,Z.gr);g.quadraticCurveTo(Z.x-9,Z.gr-60,Z.x-11,Z.y+Z.ry*.5);g.lineTo(Z.x+11,Z.y+Z.ry*.5);g.quadraticCurveTo(Z.x+9,Z.gr-60,Z.x+20,Z.gr);g.fill();
+  g.fillStyle='#2f2a72';g.beginPath();g.moveTo(Z.x-20,Z.gr);g.quadraticCurveTo(Z.x-9,Z.gr-60,Z.x-11,Z.y+Z.ry*.5);g.lineTo(Z.x+11,Z.y+Z.ry*.5);g.quadraticCurveTo(Z.x+9,Z.gr-60,Z.x+20,Z.gr);g.fill();
   /* şox-şabba: atlas gulidek qatlamlar */
-  [['#17103f',1.03],['#006b49',1],['#00a873',.8],['#008f63',.62],['#ffe08a',.3],['#00a873',.2]].forEach(([f,k],n)=>{g.fillStyle=f;g.beginPath();const M=144;for(let i=0;i<=M;i++){const a=i/M*2*pi,r=k*(1+.045*Math.cos(a*12)+((i&1)?.025:0)*(n>0))+(n?0:.012);const x=Z.x+sw*(.6+.4*k)+Math.cos(a)*Z.rx*r*1.12,y=Z.y+Math.sin(a)*Z.ry*r*1.12;i?g.lineTo(x,y):g.moveTo(x,y)}g.fill()});
+  [['#2f2a72',1.03],['#0b5a48',1],['#12705a',.84],['#1a846a',.6]].forEach(([f,k],n)=>{g.fillStyle=f;g.beginPath();const M=144;for(let i=0;i<=M;i++){const a=i/M*2*pi,r=k*(1+.045*Math.cos(a*12)+((i&1)?.025:0)*(n>0))+(n?0:.012);const x=Z.x+sw*(.6+.4*k)+Math.cos(a)*Z.rx*r*1.12,y=Z.y+Math.sin(a)*Z.ry*r*1.12;i?g.lineTo(x,y):g.moveTo(x,y)}g.fill()});
   const R=w<600?9:12;for(const a of ap)if(a.g>.05)apple(g,Z.x+sw+a.p[0]*Z.rx,Z.y+a.p[1]*Z.ry,R*Math.min(1,a.g));
   for(const d of dn){const[x,y]=pos(d,Z);if(x<w+20)apple(g,x,y,R)}
   /* fotonlar: kattaligi energiyaga mos */
-  const pr=2+e*1.9,f=ink();for(const s of sh){const x=s.x*(Z.x-Z.rx*.7),y=h*.62+(Z.y+s.d*Z.ry*.75-h*.62)*s.x-Math.sin(s.x*pi)*h*.12;g.fillStyle='#17103f';g.beginPath();g.arc(x,y,pr+1.6,0,7);g.fill();g.fillStyle=f;g.beginPath();g.arc(x,y,pr,0,7);g.fill()}
+  const pr=2+e*1.9,f=ink();for(const s of sh){const x=s.x*(Z.x-Z.rx*.7),y=h*.62+(Z.y+s.d*Z.ry*.75-h*.62)*s.x-Math.sin(s.x*pi)*h*.12;g.fillStyle='#2f2a72';g.beginPath();g.arc(x,y,pr+1.6,0,7);g.fill();g.fillStyle=f;g.beginPath();g.arc(x,y,pr,0,7);g.fill()}
   /* otuvçi: fonar */
-  g.fillStyle='#17103f';g.fillRect(0,h*.62-17,30,34);g.beginPath();g.moveTo(30,h*.62-17);g.lineTo(48,h*.62-27);g.lineTo(48,h*.62+27);g.lineTo(30,h*.62+17);g.fill();g.fillStyle=f;g.fillRect(48,h*.62-25,7,50);
+  g.fillStyle='#2f2a72';g.fillRect(0,h*.62-17,30,34);g.beginPath();g.moveTo(30,h*.62-17);g.lineTo(48,h*.62-27);g.lineTo(48,h*.62+27);g.lineTo(30,h*.62+17);g.fill();g.fillStyle=f;g.fillRect(48,h*.62-25,7,50);
   say(g,col()+t(' nur',' light'),12,h*.62-38,{s:15,b:1});say(g,t('foton kattaligi uning energiyasiga mos','the size of a photon shows its energy'),12,h-13,{c:'#fff',s:14});say(g,t('yer','ground'),w-12,h-13,{c:'#fff',s:14,a:'right'})});
  K.loop(cv,dt=>{let a=sway>.01||sh.length||q||dn.length||ap.some(x=>x.g<1);if(!a)return;qt+=dt;const iv=q>40?.018:.045;while(q&&qt>iv){qt-=iv;q--;sh.push({x:.06,d:rnd()*2-1})}if(!q)qt=0;
   let hit=false;sh=sh.filter(s=>{s.x+=dt*1.5;if(s.x>=1){land();hit=true;return false}return true});if(hit)tell();for(const d of dn)d.t+=dt;dn=dn.filter(d=>d.t<5);for(const x of ap)if(x.g<1)x.g=Math.min(1,x.g+dt*1.3);sway*=Math.exp(-dt*3.5);cv.draw()});
