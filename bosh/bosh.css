@@ -1,0 +1,51 @@
+/* Ilm maydoni: boş sahifa, Umumiy fizika va Video darslar sahifalari */
+@font-face{font-family:Unbounded;src:url(../kirish/unbounded-latin-wght-normal.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+02BB-02BC,U+2000-206F}
+@font-face{font-family:Unbounded;src:url(../kirish/unbounded-latin-ext-wght-normal.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Commissioner;src:url(../kvant/assets/fonts/commissioner-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Commissioner;src:url(../kvant/assets/fonts/commissioner-latin-ext-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1EFF}
+:root{color-scheme:light dark;--bg:light-dark(#e6eff4,#0a1128);--ink:light-dark(#14224d,#eef2fb);--mut:light-dark(#4c5a7c,#a9b5d6);--line:light-dark(#b9c9d8,#26345f);--karta:light-dark(#fff,#131d40);--tor:light-dark(#2b55a8,#5b7fe0);--chuq:light-dark(#0b8f98,#63c9cf);--asosiy:#1f45a6;--olov:#f2a541;--sans:Commissioner,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);min-height:100dvh;display:flex;flex-direction:column}
+[data-til=uz] [lang=en],[data-til=en] [lang=uz]{display:none!important}
+h1,h2{font-family:Unbounded,var(--sans);letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+a{color:light-dark(#1f45a6,#9db8ff)}
+:focus-visible{outline:3px solid var(--olov);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;min-height:60px;padding:0 max(16px,3vw);position:relative;z-index:3}
+.yol{display:flex;gap:8px;align-items:center;min-width:0}.yol a{color:var(--mut);text-decoration:none;padding:10px 0}.yol a:hover{color:var(--ink);text-decoration:underline}.uy svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:900px){.uy span{display:none}.uy svg{display:block}}.yol .brand{white-space:nowrap;color:var(--ink);font-weight:650}
+.til{display:flex}.til button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);padding:10px 12px;cursor:pointer}.til button[aria-pressed=true]{border-color:var(--chuq);font-weight:650}
+footer{padding:14px max(16px,3vw) max(16px,env(safe-area-inset-bottom));color:var(--mut);font-size:15px}footer p{margin:0}
+
+/* boş sahifa */
+.bosh main{flex:1;position:relative;min-height:560px;overflow:hidden;margin-top:-60px}
+#maydon{position:absolute;inset:0;width:100%;height:100%;display:block}
+.salom{position:relative;padding:clamp(76px,12vh,120px) max(16px,3vw) 0;max-width:760px;pointer-events:none}
+.salom h1{font-weight:750;font-size:clamp(38px,6vw,84px)}
+.salom p{margin:14px 0 0;font-size:clamp(17px,1.5vw,21px);max-width:34em;text-wrap:balance}
+#eshiklar{list-style:none;margin:0;padding:0}
+#eshiklar a{display:block;background:var(--karta);color:var(--ink);text-decoration:none;border-radius:4px;padding:12px 18px 14px;line-height:1.35;transition:background .2s,color .2s}
+#eshiklar b{display:block;font:650 18px/1.25 Unbounded,var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+#eshiklar a>span{font-size:16px;color:var(--mut);transition:color .2s}
+#eshiklar a:is(:hover,:focus-visible,.tanlangan){background:var(--asosiy);color:#fff}#eshiklar a:is(:hover,:focus-visible,.tanlangan)>span{color:#fff}
+.keng #eshiklar li{position:absolute;left:0;top:0;width:clamp(210px,20vw,272px);will-change:transform}
+.tor main{display:flex;flex-direction:column;margin-top:0;overflow:visible}
+.tor .salom{padding-top:8px}
+.tor #maydon{position:static;height:min(42vh,350px);flex:none;touch-action:pan-y}
+.tor #eshiklar{display:grid;gap:8px;padding:0 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* içki sahifalar */
+.ichki main{flex:1;width:100%}
+.lenta{position:relative;height:clamp(190px,30vh,300px)}.lenta canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bet{max-width:1160px;margin:0 auto;padding:28px max(16px,3vw) 64px}
+.bet h1{font-weight:750;font-size:clamp(32px,4.6vw,60px)}.kir{font-size:19px;max-width:38em;margin:14px 0 40px}
+.fan{background:var(--karta);border-radius:4px;padding:clamp(20px,3vw,40px)}
+.fan h2{font-weight:700;font-size:clamp(22px,2.4vw,32px);max-width:22em}
+.holat{display:inline-block;background:var(--olov);color:#14224d;font-weight:650;font-size:15px;border-radius:4px;padding:4px 10px;margin:0 0 14px}
+.fan>p{max-width:42em}
+.uch{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}.uch h3{font-size:18px;margin:0 0 8px}.uch ol{margin:0;padding:0;list-style:none;counter-reset:n}.uch li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;padding:8px 0;border-top:1px solid var(--line);line-height:1.4}.uch li:before{content:counter(n);color:light-dark(#0b7a82,#63c9cf);font-weight:650;font-variant-numeric:tabular-nums}
+.ekran{position:relative;aspect-ratio:16/9;background:#0a1128;border-radius:4px;overflow:hidden;margin:24px 0 16px}.ekran iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ekran button{position:absolute;inset:0;width:100%;border:0;background:none;color:#eef2fb;font:inherit;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:18px;padding:16px}
+.ekran svg{width:clamp(64px,9vw,104px);transition:transform .2s}.ekran button:hover svg{transform:scale(1.06)}.ekran .nom{font:700 clamp(22px,4vw,46px)/1.15 Unbounded,var(--sans);letter-spacing:-.02em}
+@media(max-width:860px){.uch{grid-template-columns:1fr;gap:26px}}
+@media(max-width:520px){.top{padding-right:6px}.til button{padding:10px 8px;font-size:16px}}

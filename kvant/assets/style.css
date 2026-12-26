@@ -24,7 +24,7 @@ a{color:var(--wave)}h1,h2,h3,h4{line-height:1.2;text-wrap:balance}h1{font-size:c
 button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--energy);outline-offset:2px}
 .top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:8px max(16px,3vw)}
 .brand{color:var(--ink);text-decoration:none;font-weight:650;padding:8px 0}
-.yol{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}.yol a:first-child{color:var(--mut);padding:8px 0}.yol span[aria-hidden]{color:var(--mut)}
+.yol{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}.yol .uy,.yol .bol{color:var(--mut);padding:8px 0;text-decoration:none}.yol .uy:hover,.yol .bol:hover{color:var(--ink);text-decoration:underline}.uy svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:900px){.uy span{display:none}.uy svg{display:block}}.yol span[aria-hidden]{color:var(--mut)}
 .til{display:flex}.til button{background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);padding:9px 12px;cursor:pointer}.til button[aria-pressed=true]{border-bottom-color:var(--energy);font-weight:650}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:20px max(16px,3vw);color:var(--mut);font-size:14px}footer p{max-width:75ch;margin:0}
 /* boş sahifa */

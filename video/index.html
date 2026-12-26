@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz" data-til="uz">
+<head>
+<meta charset="utf-8">
+<title data-uz="Video darslar" data-en="Video lessons">Video darslar</title>
+<meta name="description" content="SciCode_Lab kanalidagi video darslar: Overleaf va LaTeX. Video lessons from the SciCode_Lab channel, in Uzbek.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../bosh/belgi.svg">
+<link rel="stylesheet" href="../bosh/bosh.css">
+<script>try{var q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('til');if(q==='en'||q==='uz')document.documentElement.dataset.til=document.documentElement.lang=q}catch(e){}</script>
+</head>
+<body class="ichki">
+<header class="top"><nav class="yol" aria-label="Bölim / Section"><a class="uy" href="../index.html" aria-label="Ilm maydoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h12V9.5"/></svg><span>Ilm maydoni</span></a><span aria-hidden="true">/</span><a class="brand" href="index.html"><span lang="uz">Video darslar</span><span lang="en">Video lessons</span></a></nav>
+<div class="til" role="group" aria-label="Til / Language"><button id="til-uz" data-l="uz">Özbekça</button><button id="til-en" data-l="en">English</button></div></header>
+<main>
+<div class="lenta"><canvas id="maydon" data-k="ekran" aria-hidden="true"></canvas></div>
+<div class="bet">
+<h1><span lang="uz">Video darslar</span><span lang="en">Video lessons</span></h1>
+<p class="kir"><span lang="uz">YouTubedagi SciCode_Lab kanalining darslari.</span><span lang="en">Lessons from the SciCode_Lab channel on YouTube.</span></p>
+<section class="fan"><h2><span lang="uz">Overleaf va LaTeX</span><span lang="en">Overleaf and LaTeX</span></h2>
+<p><span lang="uz">Overleaf muhitida LaTeX bilan işlaş böyiça 4 ta dars. Biri tugagaç, keyingisi özi boşlanadi.</span><span lang="en">Four lessons on working with LaTeX in Overleaf, in Uzbek. The next one starts when the previous one ends.</span></p>
+<div class="ekran"><button data-l="https://www.youtube.com/playlist?list=PLKB6xdaAgwic"><span class="nom">Overleaf + LaTeX</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f2a541"/><path d="M40 29v42l34-21z" fill="#0a1128"/></svg><span><span lang="uz">Körişni boşlaş</span><span lang="en">Start watching</span></span></button></div>
+<a href="https://www.youtube.com/playlist?list=PLKB6xdaAgwic"><span lang="uz">YouTubeda oçiş</span><span lang="en">Open on YouTube</span></a>
+</section>
+</div>
+</main>
+<script src="../bosh/til.js"></script><script src="../bosh/maydon.js"></script>
+<script>/* video faqat bosilganda yuklanadi; internetsiz oçilgan nusxada YouTubening özi oçiladi */
+for(const b of document.querySelectorAll('.ekran button'))b.addEventListener('click',()=>{if(!location.protocol.startsWith('http')){window.open(b.dataset.l,'_blank','noopener');return}const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/videoseries?list='+new URL(b.dataset.l).searchParams.get('list')+'&autoplay=1';f.title=b.textContent.trim();f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus()})</script>
+</body>
+</html>

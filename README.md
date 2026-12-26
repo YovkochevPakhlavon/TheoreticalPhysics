@@ -1,10 +1,12 @@
-# Nazariy fizika
+# Ilm maydoni
 
-Nazariy fizika kurslarining interaktiv dars sayti, özbek (isloh qilingan lotin alifbosi) va ingliz tillarida.
+Fizika kurslarining interaktiv dars sayti, özbek (isloh qilingan lotin alifbosi) va ingliz tillarida.
 
 Sayt: https://yovkochevpakhlavon.github.io/TheoreticalPhysics/
 
-- `index.html`, `kirish/`: 3D kiriş. Registon maydonidagi uç madrasaning eşiklari fanlarga olib kiradi.
+- `index.html`, `bosh/`: boş sahifa, bölimlarga eşiklar.
+- `umumiy/`: umumiy fizika bölimi (tayyorlanmoqda). `video/`: video darslar.
+- `nazariy/`, `kirish/`: nazariy fizikaning 3D kirişi. Registon maydonidagi uç madrasaning eşiklari fanlarga olib kiradi.
 - `kvant/`: kvant mexanikasi, 15 ta mavzu. Har birida hayotiy sahnalar, qiymatlari özgaradigan aniq modellar, maʼruza matni, masalalar va savollar bor.
 - `elektro/`: elektrodinamika, 25 ta mavzu, xuddi şu tartibda.
 - `mexanika/`: nazariy mexanika, 26 ta mavzu, xuddi şu tartibda.
@@ -13,11 +15,13 @@ Muallif: Yovqoçev Pahlavon
 
 ---
 
-# Theoretical physics
+# Ilm maydoni
 
-An interactive teaching site for theoretical physics courses, in Uzbek and English.
+An interactive teaching site for physics courses, in Uzbek and English.
 
-- `index.html`, `kirish/`: the 3D entrance, Registan Square in Samarkand, where each madrasa is the door to a subject.
+- `index.html`, `bosh/`: the home page with doors to the sections.
+- `umumiy/`: general physics (in preparation). `video/`: video lessons.
+- `nazariy/`, `kirish/`: the 3D entrance to theoretical physics, Registan Square in Samarkand, where each madrasa is the door to a subject.
 - `kvant/`: quantum mechanics, 15 topics, each with scenes from everyday life, exact models with adjustable values, the lecture, problems and questions.
 - `elektro/`: electrodynamics, 25 topics, built the same way.
 - `mexanika/`: theoretical mechanics, 26 topics, built the same way.
