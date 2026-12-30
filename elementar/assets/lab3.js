@@ -29,6 +29,5 @@ K.drag(K.$('#stol'),(x,y)=>{if(!B||!S.re||Math.abs(y-S.re[2])>70)return;const q=
 K.loop(stol,dt=>{if(!B)return;const o=ol(),f=1-Math.exp(-7*dt),a=(o.I-(S.In??0)),b=(o.U-(S.Un??0));if(Math.abs(a)>1e-5||Math.abs(b)>1e-5){S.In=(S.In??0)+a*f;S.Un=(S.Un??0)+b*f;lupa.draw()}if(S.yoq&&!K.still){ph+=dt*(12+110*o.I/B.im);stol.draw()}});
 const toza=()=>{J.toza();J2.toza();H.toza();X.toza();G.toza();yan()};
 LAB.tugma(()=>{J.namuna();J2.namuna();H.namuna();G.eng();yan()},toza);
-LAB.kalit([['Manba','Source'],['<i>ℰ</i>, V','<i>ℰ</i>, V'],['<i>r</i>, Ω','<i>r</i>, Ω'],['<i>U</i> lampada, V','<i>U</i> on the lamp, V']],v=>{const q=EL.lab3(v);return[t(q.uz,q.en),F(q.E,2),F(q.r,2),F(q.E*q.R0/(q.R0+q.r),2)]});
 LAB.variant(x=>{B=EL.lab3(x);P.lim('R',...B.R);P.set({R:B.R[1]*.7});toza()});
 })();

@@ -78,6 +78,5 @@ K.loop(stol,dt=>{if(!B)return;if(S.q==='sht'&&S.yur){S.jag=Math.max(haq(),S.jag-
  if(S.q==='men'){const m=S.maq?1:0;if(Math.abs(S.tus-m)>1e-3){S.tus+=Math.sign(m-S.tus)*Math.min(Math.abs(m-S.tus),dt*.7);stol.draw();lupa.draw()}}});
 const boshla=()=>{S.m={};for(const k in J)J[k].toza();jism(b)};
 LAB.tugma(()=>{jt().namuna();J.m.namuna();S.m[b]=B[b].M;H.namuna();const i=EL.MODDA.length;yan()},()=>{jt().toza();J.m.toza();delete S.m[b];H.toza();X.toza();jism(b)});
-LAB.kalit([['Parallelepiped','Block'],['Silindr','Cylinder'],['Notöğri şakl','Irregular body']],v=>EL.lab1(v).map(q=>`${t(EL.MODDA[q.m][0],EL.MODDA[q.m][1])}, ${F(q.M,1)} g, ${F(q.V,1)} ${t('sm³','cm³')}`));
 LAB.variant(x=>{v=x;B=EL.lab1(x);boshla()});
 })();

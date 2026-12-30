@@ -40,6 +40,5 @@ K.onLang(()=>yan());
 K.loop(stol,dt=>{if(!B)return;S.v=(S.v||0)+dt;const d=Tn()-S.T;if(Math.abs(d)>.01){const e=tur();S.T+=d*(1-Math.exp(-2.2*dt));if(Math.abs(Tn()-S.T)<1)S.T=Tn();lupa.draw();if(e!==tur())hol(msg)}if(!K.still)stol.draw()});
 const toza=()=>{J.toza();H.toza();X.toza();G.toza();S.T=1173;P.set({t:900,b:3.4});S.b=3.4;yan()};
 LAB.tugma(()=>{J.namuna();H.namuna();G.eng();yan()},toza);
-LAB.kalit([['<i>U</i> 1500 °C da, mV','<i>U</i> at 1500 °C, mV'],['<i>U</i> 2500 °C da, mV','<i>U</i> at 2500 °C, mV'],['<i>λ</i><sub>m</sub> 1500 °C da, μm','<i>λ</i><sub>m</sub> at 1500 °C, μm'],['<i>n</i>, <i>b</i>','<i>n</i>, <i>b</i>']],v=>{const q=EL.lab5(v);return[F(q.U(1773),2),F(q.U(2773),2),F(q.lm(1773),2),'4; 2898 μm·K']});
 LAB.variant(x=>{B=EL.lab5(x);toza()});
 })();

@@ -41,6 +41,5 @@ function yan(){if(!B)return;hol(msg);stol.draw();lupa.draw()}
 K.loop(stol,dt=>{if(B&&(S.tom??1)<1){S.tom=Math.min(1,S.tom+dt*1.6);S.pip=S.tom;stol.draw()}});
 const toza=()=>{J.toza();J2.toza();H.toza();X.toza();G.toza();S.x=-1;P.set({n:1.345});tanla(0);yan()};
 LAB.tugma(()=>{J.namuna();J2.namuna();H.namuna();G.eng();yan()},toza);
-LAB.kalit([['Şakar, %','Sugar, %'],['<i>n</i>','<i>n</i>'],['250 g dagi şakar, g','Sugar in 250 g, g']],v=>{const q=EL.lab4(v);return[F(q.c,1),F(EL.nShakar(q.c),4),F(q.c*2.5,0)]});
 LAB.variant(x=>{B=EL.lab4(x);S.x=0;toza()});
 })();

@@ -53,6 +53,5 @@ K.onLang(()=>yan());
 K.loop(stol,dt=>{if(!B)return;S.v=(S.v||0)+dt;const r=run();if(r.sim&&!r.tugadi){if(S.yol<1){S.yol=Math.min(1,S.yol+dt/(r.tp*.35+.5));if(S.yol>=1){S.s=0;hol(msg)}}else{S.s+=dt*8;if(S.s>=TM){S.s=TM;r.tugadi=true;r.kur=TM;yan()}}lupa.draw()}else if(r.sim)S.yol=1;else{S.yol=0}if(!K.still)stol.draw()});
 const toza=()=>{S.R=[{},{},{}];S.i=0;S.k='m1';S.s=-1;S.yol=0;J.toza();H.toza();X.toza();yan()};
 LAB.tugma(()=>{J.namuna();H.namuna();S.yol=1;yan()},toza);
-LAB.kalit([['Metall','Metal'],['<i>c</i>, J/(kg·K)','<i>c</i>, J/(kg·K)'],['<i>m</i><sub>2</sub>, g','<i>m</i><sub>2</sub>, g'],['<i>t</i><sub>2</sub>, °C','<i>t</i><sub>2</sub>, °C']],v=>{const q=EL.lab2(v);return[t(...EL.METALL[q.m]),q.c,F(q.m2*1e3,1),F(EL.orta(q.t2),1)]});
 LAB.variant(x=>{v=x;B=EL.lab2(x);toza()});
 })();

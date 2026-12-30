@@ -5,7 +5,9 @@ const L=window.LAB={},C=K.C,t=K.t,j=p=>p==null?'':typeof p==='string'?p:t(...p);
 const son=L.son=s=>{s=String(s).trim().replace(/[\s\u00a0]/g,'').replace(',','.').replace('−','-').replace(/[·*x×]10\^?/,'e');return s&&isFinite(+s)?+s:NaN};
 L.mos=(v,h,tol)=>Math.abs(v-h)<=tol*(1+1e-6)+1e-9;
 /* variant raqami özgarsa, hammasi yangilanadi */
-L.variant=on=>{const el=K.$('#l-var');let v=1;try{v=+sessionStorage.getItem('lab-variant')||1}catch(e){}el.value=v;const f=()=>{const x=Math.min(30,Math.max(1,Math.round(+el.value)||1));el.value=x;try{sessionStorage.setItem('lab-variant',x)}catch(e){}on(x)};el.addEventListener('change',f);setTimeout(f,0);return()=>+el.value};
+L.variant=on=>{const el=K.$('#l-var');let v=1;try{v=+sessionStorage.getItem('lab-variant')||1}catch(e){}el.value=v;const f=()=>{const x=Math.min(30,Math.max(1,Math.round(+el.value)||1));el.value=x;try{sessionStorage.setItem('lab-variant',x)}catch(e){}v=x;K.$('#l-nam').hidden=true;on(x)};el.addEventListener('change',f);setTimeout(f,0);
+ /* namuna alohida 0-variantda: öquvçining öz variantiga javob bölib qolmaydi */
+ L.namuna=b=>{if(b===(el.value==='0'))return;el.value=b?0:v;K.$('#l-nam').hidden=!b;on(+el.value)};return()=>+el.value};
 /* o: nom, n, bosh(i) qator nomi, ust:[{k,s,d (köriniş xonalari),tur:'h' hisob,f(q,i),tol,yol(q,i)}], tek(i,k,v,J)→[ok,izoh], nam(i,J)→{k:son}, faol(i,k), on(J) */
 L.jadval=(sel,o)=>{const el=K.$(sel),n=o.n,J={q:Array.from({length:n},()=>({})),el},bil={},xat={};let xab=null,xx=false,fk=null;
  el.innerHTML='<table><caption></caption><thead><tr></tr></thead><tbody></tbody></table>';const msg=document.createElement('p');msg.className='jmsg';msg.setAttribute('aria-live','polite');el.after(msg);J.msg=msg;
@@ -56,9 +58,7 @@ L.grafik=o=>{const el=K.$('#grafik'),G={uc:null,mosmi:false};let A=null,u=-1;con
 /* xulosa: royxat [[uz,en]…], tek(i) → [ok,uz,en] */
 L.xulosa=(list,tek)=>{const s=K.$('#x-sel'),m=K.$('#x-msg');let r=null;list.unshift(['Tanlang','Choose']);list.forEach((_,i)=>s.add(new Option('',i)));const y=()=>{list.forEach((q,i)=>s.options[i].text=j(q));m.innerHTML=r?(r[0]?t('Töğri. ','Correct. '):'')+t(r[1],r[2]):''};K.$('#x-btn').addEventListener('click',()=>{r=+s.value?tek(+s.value-1):[0,'Avval javobni tanlang.','Choose an answer first.'];y()});K.onLang(y);return{toza(){r=null;s.value=0;y()}}};
 /* jurnal tugmalari */
-L.tugma=(nam,toza)=>{let q=0;K.btns('#l-jb',[['Namuna bilan töldiriş','Fill in with a sample',nam],['Tozalaş','Clear',toza],['Çop etiş','Print',()=>print()]])};
-/* öqituvçi jadvali: ust [[uz,en]…], qator(v) → [html…] */
-L.kalit=(ust,qator)=>{const d=K.$('#kalit'),e=d.querySelector('.tb'),y=()=>{if(d.open)e.innerHTML=`<table><tr><th>${t('Variant','Variant')}</th>${ust.map(u=>`<th>${j(u)}</th>`).join('')}</tr>${Array.from({length:30},(_,i)=>`<tr><td>${i+1}</td>${qator(i+1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`};d.addEventListener('toggle',y);K.onLang(y)};
+L.tugma=(nam,toza)=>{let q=0;K.btns('#l-jb',[['Namunani körsat','Show a sample',()=>{L.namuna(true);nam()}],['Tozalaş','Clear',()=>{L.namuna(false);toza()}],['Çop etiş','Print',()=>print()]])};
 L.holat=()=>{let s=null;const e=K.$('#l-hol'),y=()=>{e.innerHTML=j(typeof s==='function'?s():s)};K.onLang(y);return x=>{s=x;y()}};
 /* ---------- asboblar ---------- */
 /* strelkali ölçagiç: 0…max, n bölim, har m-bölimda son */
