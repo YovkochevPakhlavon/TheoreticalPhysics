@@ -43,7 +43,7 @@ const sub=(a,b)=>it(a)+'<sub>'+b+'</sub>',nol=(x,n=2)=>F(abs(x)<.5*10**-n?0:x,n)
  const kor=()=>{for(const q of P)c.show(q.k,q.s.includes(tur))};function bosh(){tt=K.still?Tm()*.6:0;out();cv.draw();p2.draw()}
  K.seg('#v2-s',[['sp','Spiral','Spiral'],['st','Aylanuvçi sterjendagi munçoq','Bead on a spinning rod']],'sp',v=>{tur=v;kor();bosh()});
  const sp=o=>()=>{tur='sp';[...$('#v2-s').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===0));kor();c.set(o);bosh()};
- K.btns('#v2-btn',[['Pauza','Pause',()=>{yur=!yur}],['Yakuniy, 152–153','Exam 152–153',sp({r0:0,u:2,w:0,e:2})],['Aylana (154–155)','Circle (154–155)',sp({r0:1.5,u:0,w:1.5,e:0})]]);
+ K.btns('#v2-btn',[['Pauza','Pause',()=>{yur=!yur}],['2.6-misol','Example 2.6',sp({r0:0,u:2,w:0,e:2})],['Aylana','Circle',sp({r0:1.5,u:0,w:1.5,e:0})]]);
  const qism=s=>{const q=hol(s);return MX.qutb(...[q[0],q[1],q[2],q[4],q[5]])},RG=[C=>C.green,C=>C.energy,C=>C.violet,C=>C.ink],NM=['*r̈*','−*rφ̇*²','*rφ̈*','2*ṙφ̇*'];
  const cv=K.canvas($('#c2'),(g,w,h)=>{const T=Tm(),n=300,Q=[];let R=.2;for(let i=0;i<=n;i++){const q=hol(T*i/n);Q.push([q[0]*cos(q[3]),q[0]*sin(q[3])]);R=max(R,q[0])}const S=(min(w,h)/2-34)/R,cx=w/2,cy=h/2,X=u=>cx+u*S,Y=u=>cy-u*S;
   for(let k=1;k<=3;k++){g.beginPath();g.arc(cx,cy,R*S*k/3,0,7);g.strokeStyle=C.pot;g.lineWidth=1;g.stroke()}line(g,[[cx,cy],[cx+R*S+16,cy]],{w:1,color:C.pot});line(g,Q.map(p=>[X(p[0]),Y(p[1])]),{w:1.2,color:C.potl});

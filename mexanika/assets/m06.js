@@ -79,26 +79,26 @@ const sub=(a,b)=>it(a)+'<sub>'+b+'</sub>',J=(x,n=3)=>(abs(x)<5e-4?'0':G(x,n))+' 
 })();
 
 /* ===== Masalalar ===== */
-/* 6.1 (173) */
+/* 6.1 */
 (function(){
  const c=K.ctl('#p1-ctl',[{k:'m',uz:'Har bir jism massasi '+it('m'),en:'Mass of each body '+it('m'),min:.1,max:10,step:.1,v:1,u:'kg'},{k:'k',uz:'Koeffitsiyent '+it('k'),en:'Coefficient '+it('k'),min:.5,max:100,step:.5,v:4,u:'N/m'},{k:'s',uz:'Boşlanğiç çözilişi '+sub('s',0),en:'Initial stretch '+sub('s',0),min:0,max:50,step:1,v:30,u:['sm','cm']},{k:'V',uz:'Umumiy tezlik '+it('V'),en:'Common velocity '+it('V'),min:-1,max:1,step:.05,v:.2,u:'m/s'}],()=>upd());let W;
  const cv=K.canvas($('#p1-c'),(g,w,h)=>{const s=c.s/100,Tm=max(3*2*pi/W,.5),q=(t,j)=>c.V*t+j*s/2*cos(W*t),m=max(s*.7,.05),lo=min(0,c.V*Tm)-m,hi=max(0,c.V*Tm)+m,A=axes(g,w,h,{x:[0,Tm],y:[lo,hi],xl:'*t*, s',yl:'*q*, m',l:52});line(g,fn(t=>c.V*t,0,Tm,2,A.X,A.Y),{color:C.potl,w:1.6,dash:[6,5]});for(const[j,cl,k]of[[-1,C.energy,'y'],[1,C.wave,'o']]){line(g,fn(t=>q(t,j),0,Tm,300,A.X,A.Y),{color:cl,w:2});g.globalCompositeOperation='lighter';for(let i=0;i<=36;i++)Chaqnash.top(g,A.X(Tm*i/36),A.Y(q(Tm*i/36,j)),5,k,.7);g.globalCompositeOperation='source-over';text(g,'*q*_'+(j<0?1:2),A.X(0)+8,Math.min(A.b-7,A.Y(q(0,j))+(j<0?22:-10)),{size:16,color:cl})}});
  function upd(){W=S.ikki.w(c.m,c.k);K.out('#p1-out',[[it('ω')+' = 2√('+it('k/m')+')',G(W,3)+' s<sup>−1</sup>',1],[t('Davr ','Period ')+it('T'),AS.vaqt(2*pi/W),1],[t('Har birining amplitudasi ','Amplitude of each ')+sub('s',0)+'/2',F(c.s/2,1)+t(' sm',' cm')],[t('Eng katta nisbiy tezlik','Greatest relative speed'),G(c.s/100*W,3)+' m/s'],[t('Prujina energiyasi ','Energy of the spring ')+it('ks')+'<sub>0</sub>²',J(c.k*(c.s/100)**2)]]);cv.draw()}upd();K.onLang(upd);
 })();
-/* 6.2 (175) */
+/* 6.2 */
 (function(){
  const c=K.ctl('#p2-ctl',[{k:'l',uz:'Uzunlik '+it('l'),en:'Length '+it('l'),min:.1,max:70,step:.01,v:1,log:true,sig:3,sl:2,u:'m'},{k:'a',uz:'Amplituda '+sub('φ',0),en:'Amplitude '+sub('φ',0),min:1,max:175,step:1,v:60,u:'°'}],()=>upd());let P=[];
  K.btns('#p2-pre',[['Masaladagi: 1 m, 60°','As in the problem: 1 m, 60°',()=>{c.set({l:1,a:60});upd()}],['Fuko mayatnigi, 67 m','Foucault’s pendulum, 67 m',()=>{c.set({l:67,a:3});upd()}]]);
  const cv=K.canvas($('#p2-c'),(g,w,h)=>{const T0=2*pi*sqrt(c.l/g0),A=axes(g,w,h,{x:[0,3*T0],y:[-c.a*1.15,c.a*1.15],xl:'*t*, s',yl:'*φ*, '+t('daraja','degrees'),l:54});line(g,fn(t=>c.a*cos(2*pi*t/T0),0,3*T0,240,A.X,A.Y),{color:C.potl,w:1.7,dash:[6,5]});line(g,P.map(q=>[A.X(q[0]),A.Y(q[1])]),{color:C.wave,w:2.4});g.globalCompositeOperation='lighter';for(let i=0;i<P.length;i+=10)Chaqnash.top(g,A.X(P[i][0]),A.Y(P[i][1]),5,'o',.75);g.globalCompositeOperation='source-over'});
  function upd(){const T0=2*pi*sqrt(c.l/g0),T=MX.mayDavr(c.l,c.a*RAD);P=[];let y=[c.a*RAD,0],n=360,d=3*T0/n;for(let i=0;i<=n;i++){P.push([i*d,y[0]/RAD]);y=MX.yur(S.may.f({l:c.l,m:1}),0,y,d,T0/400)}K.out('#p2-out',[[t('Kiçik burçak formulasi ','Small-angle formula ')+sub('T',0),G(T0,4)+' s'],[t('Aniq davr ','Exact period ')+it('T'),G(T,4)+' s',1],[t('Farq','Difference'),'+'+F((T/T0-1)*100,(T/T0-1)<.01?3:1)+' %'],[t('Tubdagi tezlik','Speed at the bottom'),G(sqrt(2*g0*c.l*(1-cos(c.a*RAD))),3)+' m/s']]);cv.draw()}upd();K.onLang(upd);
 })();
-/* 6.3 (177) */
+/* 6.3 */
 (function(){
  const c=K.ctl('#p3-ctl',[{k:'k',uz:'Koeffitsiyent '+it('k'),en:'Coefficient '+it('k'),min:.05,max:3,step:.01,v:.5,u:'m⁻¹'},{k:'x',uz:'Boşlanğiç joy '+sub('x',0),en:'Initial position '+sub('x',0),min:.05,max:2,step:.01,v:1,u:'m'}],()=>upd());let P=[],T=1;
  const cv=K.canvas($('#p3-c'),(g,w,h)=>{const M=c.x*1.18,Sx=min((w-40)/(2*M),(h-64)/(c.k*M*M+.02)),X=u=>w/2+u*Sx,Y=z=>h-36-z*Sx,L=(w/2-8)/Sx;line(g,fn(x=>c.k*x*x,-L,L,100,X,Y),{w:2,color:C.potl});g.globalCompositeOperation='lighter';for(const x of P)Chaqnash.top(g,X(x),Y(c.k*x*x)-6,8,'o',.8);g.globalCompositeOperation='source-over';text(g,'*x*_0',X(c.x),Y(c.k*c.x*c.x)-22,{align:'center',size:16,max:w});AS.masstab(g,14,h-10,Sx);text(g,t(`çaqnaşlar orasi ${F(T/24,3)} s`,`flash interval ${F(T/24,3)} s`),w-12,h-10,{align:'right',size:14,color:C.mut})});
  function upd(){const f=S.par.f({m:1,k:c.k});let y=[c.x,0],t0=0,d=1e-3/Math.sqrt(c.k+.1);while(y[0]>0){y=MX.rk4(f,0,y,d);t0+=d}t0+=y[0]/abs(y[1]);T=4*t0;P=[];y=[c.x,0];for(let i=0;i<=12;i++){P.push(y[0]);y=MX.yur(f,0,y,T/24,T/2000)}const w=sqrt(2*g0*c.k);K.out('#p3-out',[[t('Tubdagi tezlik ','Speed at the bottom ')+it('v = x')+'<sub>0</sub>√(2'+it('gk')+')',G(c.x*w,3)+' m/s',1],[t('Kiçik tebranişlar davri ','Period of small oscillations ')+'2π/√(2'+it('gk')+')',G(2*pi/w,3)+' s',1],[t('Şu amplitudadagi aniq davr','Exact period at this amplitude'),G(T,3)+' s'],[t('Tubdagi egrilik radiusi ','Radius of curvature at the bottom ')+'1/2'+it('k'),AS.len(1/(2*c.k))]]);cv.draw()}upd();K.onLang(upd);
 })();
-/* 6.4 (178) */
+/* 6.4 */
 (function(){
  const c=K.ctl('#p4-ctl',[{k:'m1',uz:'Yuk '+sub('m',1),en:'Load '+sub('m',1),min:.1,max:20,step:.1,v:2,u:'kg'},{k:'m2',uz:'Arava '+sub('m',2),en:'Trolley '+sub('m',2),min:.1,max:20,step:.1,v:1,u:'kg'},{k:'l',uz:'Ip '+it('ℓ'),en:'String '+it('ℓ'),min:.2,max:5,step:.05,v:1,u:'m'},{k:'a',uz:'Oğiş '+sub('φ',0),en:'Tilt '+sub('φ',0),min:1,max:80,step:1,v:30,u:'°'}],()=>upd());let W;
  const cv=K.canvas($('#p4-c'),(g,w,h)=>{const M=c.m1+c.m2,a=c.a*RAD,xt=f=>-c.m1/M*c.l*sin(f),Sx=min((w-60)/(2*c.l*sin(a)+.25*c.l),(h-86)/(c.l*1.08)),X=u=>w/2+u*Sx,Y=u=>40-u*Sx;line(g,[[10,Y(0)],[w-10,Y(0)]],{w:2,color:C.potl});line(g,[[w/2,18],[w/2,h-26]],{w:1.2,color:C.mut,dash:[5,6]});

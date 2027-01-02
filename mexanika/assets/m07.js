@@ -28,7 +28,7 @@ const sub=(a,b)=>it(a)+'<sub>'+b+'</sub>',gr=x=>F(x/RAD,1)+'°',nol=(x,n=2)=>F(a
  const TM=()=>5/c.v;/* yarim vaqt */
  function hisob(){const n=c.n,M=c.v*c.r**(n/2),T=TM(),K0=300,h=T/K0;let y=[c.r,0,0,0];const f=(t,y)=>[y[1],n/2*M*M/y[0]**(n+1),M/y[0]**n,.5*y[0]*y[0]*M/y[0]**n],R=[y];for(let i=0;i<K0;i++){y=MX.rk4(f,0,y,h);R.push(y)}P={M,T,h,R,K0};tt=K.still?T*.4:-T;hamma()}
  const at=s=>{const q=min(P.K0,abs(s)/P.h),i=min(P.K0-1,q|0),f=q-i,a=P.R[i],b=P.R[i+1],z=a.map((v,j)=>v+(b[j]-v)*f);return s<0?[z[0],-z[1],-z[2],-z[3]]:z};
- K.btns('#v2-btn',[['n = 2 (189)','n = 2 (189)',()=>{c.set({n:2});hisob()}],['n = 3 (190)','n = 3 (190)',()=>{c.set({n:3});hisob()}],['Pauza','Pause',()=>{yu=!yu}]]);
+ K.btns('#v2-btn',[['n = 2','n = 2',()=>{c.set({n:2});hisob()}],['n = 3','n = 3',()=>{c.set({n:3});hisob()}],['Pauza','Pause',()=>{yu=!yu}]]);
  const cv=K.canvas($('#c2'),(g,w,h)=>{const xy=s=>{const q=at(s);return[q[0]*sin(q[2]),q[0]*cos(q[2])]},Z=Array.from({length:41},(_,i)=>xy(-P.T+P.T*i/20)),lo=min(-.5,...Z.map(q=>q[1])),hi=max(1.6,...Z.map(q=>q[1])),mx=max(...Z.map(q=>abs(q[0]))),S=min((w-30)/2/mx,(h-34)/(hi-lo+.5),90),cx=w/2,cy=h/2+(hi+lo)/2*S,X=p=>[cx+p[0]*S,cy-p[1]*S],p=Array.from({length:241},(_,i)=>X(xy(-P.T+P.T*i/120)));clip(g,{l:0,r:w,t:0,b:h},()=>{
   for(let j=0;j<N;j++){const a=-P.T+2*P.T*j/N,b=min(tt,a+2*P.T/N);if(b<=a)break;const q=[X([0,0])];for(let i=0;i<=20;i++)q.push(X(xy(a+(b-a)*i/20)));K.area(g,q,j%2?C.energy:C.wave,.2)}
   for(let r=1;r<9;r++){g.beginPath();g.arc(cx,cy,r*S,0,7);g.strokeStyle=C.line;g.lineWidth=.8;g.globalAlpha=.6;g.stroke();g.globalAlpha=1}

@@ -11,8 +11,8 @@ const jad=(U,a,y0,T,h,chek)=>{const f=MX.birF(U,a),Y=[y0];let y=y0;for(let u=0;u
 (function(){
  const M={may:{n:['Mayatnik','Pendulum'],U:q=>1-cos(q),a:q=>1,q0:0,x:[-3.4,3.4],y:[-.12,2.4],s:1,A:[.05,3.1,1.2]},
   mor:{n:['Molekula','Molecule'],U:q=>.5*(1-exp(-q))**2,a:q=>1,q0:0,x:[-1.1,4.6],y:[-.04,.85],s:1,A:[.05,3,.8]},
-  b:{n:['207','207'],U:q=>q/2+.5/q,a:q=>1/q,q0:1,x:[.05,6],y:[.85,3.4],s:1,A:[.05,4.5,1.2]},
-  d:{n:['208','208'],U:q=>q*q*exp(q),a:q=>2,q0:0,x:[-5.2,1.15],y:[-.05,1.3],s:-1,A:[.05,2.3,.9],tepa:-2},
+  b:{n:['15.4-misol','Example 15.4'],U:q=>q/2+.5/q,a:q=>1/q,q0:1,x:[.05,6],y:[.85,3.4],s:1,A:[.05,4.5,1.2]},
+  d:{n:['15.5-misol','Example 15.5'],U:q=>q*q*exp(q),a:q=>2,q0:0,x:[-5.2,1.15],y:[-.05,1.3],s:-1,A:[.05,2.3,.9],tepa:-2},
   k:{n:['q⁴','q⁴'],U:q=>q**4/4,a:q=>1,q0:0,x:[-2.3,2.3],y:[-.1,4],s:1,A:[.1,2,1]}};
  let tur='may',tt=0,yu=true,Y=[],H=.01,TT=25,om=1,J=null;
  const c=K.ctl('#v1-ctl',[{k:'A',uz:'Boşlanğiç oğiş '+it('A'),en:'Initial displacement '+it('A'),min:.05,max:3.1,step:.01,v:1.2}],()=>bosh());

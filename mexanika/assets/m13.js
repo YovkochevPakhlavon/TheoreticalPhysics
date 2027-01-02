@@ -68,21 +68,21 @@ const zanjir=(m,x,v,r)=>{x=[...x];v=[...v];let t=0;const E=[{t,x:[...x],v:[...v]
 })();
 
 /* ===== Masalalar ===== */
-/* 13.1 (201) */
+/* 13.1 */
 (function(){
  const c=K.ctl('#p1-ctl',[{k:'a',uz:'Massa '+sub('m',1),en:'Mass '+sub('m',1),min:.01,max:300,step:.01,v:4,log:true,sig:3,sl:2,u:['a.m.b.','u']},{k:'b',uz:'Massa '+sub('m',2),en:'Mass '+sub('m',2),min:.01,max:300,step:.01,v:14,log:true,sig:3,sl:2,u:['a.m.b.','u']},{k:'v',uz:'Tezlik '+it('v'),en:'Speed '+it('v'),min:1,max:1000,step:1,v:100,log:true,sig:3,sl:0,u:'km/s'},{k:'x',uz:'Buriliş '+it('χ'),en:'Turn '+it('χ'),min:0,max:180,step:1,v:90,u:'°'}],()=>upd());
  K.btns('#p1-pre',[['α va azot','α and nitrogen',()=>{c.set({a:4,b:14});upd()}],['α va proton','α and a proton',()=>{c.set({a:4,b:1,x:104});upd()}],['Teng massa','Equal masses',()=>{c.set({a:1,b:1});upd()}]]);
  const cv=K.canvas($('#p1-c'),(g,w,h)=>{const X=c.x*RAD,L=lab(c.a,c.b,1,X),q=MX.tq(c.a,c.b,1,X),far=Math.max(hyp(...L.w1),hyp(...L.w2),1),S=min(w*.47,h*.44)/far,x=w*.46,y=h*.52,k=min(9,w*.022),z=c.a/c.b;line(g,[[x-S,y],[x+S*1.05,y]],{w:1,color:C.line});sahna(g,x,y,S,L,0,1,.1,rad(z<1?z:1,k),rad(z<1?1:1/z,k),1);if(q.v1>.02){const u=[cos(q.th1),sin(q.th1)];arrow(g,x+S*L.w1[0],y-S*L.w1[1],x+S*L.w1[0]+30*u[0],y-S*L.w1[1]-30*u[1],{color:C.wave,w:2.2});yoy(g,x,y,34,0,q.th1,'*θ*_1',C.wave,{d:18})}if(q.v2>.02)yoy(g,x,y,46,0,-q.th2,'*θ*_2',C.energy,{d:18})});
  function upd(){const q=MX.tq(c.a,c.b,c.v,c.x*RAD);K.out('#p1-out',[[sub('θ',1)+' , '+sub('θ',2),(q.v1<1e-6*c.v?'—':gr(q.th1))+' , '+gr(q.th2),1],[ur('v',1),G(q.v1,3)+' km/s',1],[ur('v',2),G(q.v2,3)+' km/s',1],[ur('E',2)+'/'+it('E'),foiz(q.k),1],[t('Inersiya markazi tezligi ','Speed of the centre of inertia ')+it('V'),G(q.V,3)+' km/s'],[sub('θ','max'),gr(q.thm)]]);cv.draw()}upd();K.onLang(upd);
 })();
-/* 13.2 (202) */
+/* 13.2 */
 (function(){
  const c=K.ctl('#p2-ctl',[{k:'a',uz:'Massa '+sub('m',1),en:'Mass '+sub('m',1),min:.1,max:100,step:.1,v:3,log:true,sig:3,sl:1,u:'kg'},{k:'b',uz:'Massa '+sub('m',2),en:'Mass '+sub('m',2),min:.1,max:100,step:.1,v:1,log:true,sig:3,sl:1,u:'kg'},{k:'u',uz:'Tezlik '+sub('v',1),en:'Velocity '+sub('v',1),min:-10,max:10,step:.1,v:4,u:'m/s'},{k:'w',uz:'Tezlik '+sub('v',2),en:'Velocity '+sub('v',2),min:-10,max:10,step:.1,v:-2,u:'m/s'},{k:'e',uz:'Tiklaniş koeffitsiyenti '+it('e'),en:'Coefficient of restitution '+it('e'),min:0,max:1,step:.01,v:1}],()=>upd());
  K.btns('#p2-pre',[['Nişon tinç','Target at rest',()=>{c.set({w:0,e:1});upd()}],['Teng massa','Equal masses',()=>{c.set({a:1,b:1,e:1});upd()}],['Devor','A wall',()=>{c.set({a:1,b:100,u:4,w:0,e:1});upd()}],['Yopişib qoldi','They stick',()=>{c.set({e:0});upd()}]]);
  const cv=K.canvas($('#p2-c'),(g,w,h)=>{const[p,q]=MX.urish(c.a,c.b,c.u,c.w,c.e),bor=c.u>c.w,V=(c.a*c.u+c.b*c.w)/(c.a+c.b),n=13,mx=max(1,abs(c.u),abs(c.w),bor?abs(p):0,bor?abs(q):0),S=(w/2-26)/mx,r1=rad(c.a/max(c.a,c.b),8),r2=rad(c.b/max(c.a,c.b),8),y=i=>h-20-(h-40)*i/(n-1),X=(u,w_,s)=>w/2+S*((s<0||!bor)?u:w_)*s;line(g,[[X(V,V,-1),y(0)],[X(V,V,1),y(n-1)]],{w:1.4,color:C.violet,dash:[5,6]});for(let i=0;i<n;i++){const s=-1+2*i/(n-1);line(g,[[10,y(i)],[w-10,y(i)]],{w:1,color:'rgba(124,140,146,.14)'});Chaqnash.top(g,X(c.w,q,s)+(c.e<.02&&s>0?r1:0),y(i),r2,'y',.95);Chaqnash.top(g,X(c.u,p,s)-(c.e<.02&&s>0?r2:0),y(i),r1,'o',.95)}text(g,t('oldin','before'),12,h-8,{size:14,color:C.mut});text(g,t('keyin','after'),12,16,{size:14,color:C.mut})});
  function upd(){const bor=c.u>c.w,[p,q]=bor?MX.urish(c.a,c.b,c.u,c.w,c.e):[c.u,c.w],V=(c.a*c.u+c.b*c.w)/(c.a+c.b),E0=(c.a*c.u**2+c.b*c.w**2)/2,E1=(c.a*p*p+c.b*q*q)/2,z=(x)=>F(abs(x)<.005?0:x,2)+' m/s';K.out('#p2-out',[...(bor?[]:[[t('Töqnaşuv','Collision'),t('yöq: birinçi zarra yetib olmaydi','none: the first particle does not catch up'),1]]),[ur('v',1),z(p),1],[ur('v',2),z(q),1],[t('Inersiya markazi ','Centre of inertia ')+it('V'),z(V)],[t('Energiya: oldin va keyin','Energy before and after'),F(E0,2)+' ; '+F(E1,2)+' J'],[t('Issiqlikka ötgan qismi','Part turned into heat'),foiz(max(0,1-E1/max(E0,1e-12)))]]);cv.draw()}upd();K.onLang(upd);
 })();
-/* 13.3 (203) */
+/* 13.3 */
 (function(){
  const J={},c=K.ctl('#p3-ctl',[{k:'v',uz:'Tezlik '+it('v'),en:'Speed '+it('v'),min:.1,max:20,step:.1,v:5,u:'m/s'},{k:'q',uz:'Birinçi zarraning oğişi '+sub('θ',1),en:'Deflection of the first particle '+sub('θ',1),min:0,max:90,step:1,v:30,u:'°'}],()=>upd());
  K.btns('#p3-pre',[['30°','30°',()=>{c.set({q:30});upd()}],['45°','45°',()=>{c.set({q:45});upd()}],['Markaziy','Head-on',()=>{c.set({q:90});upd()}]]);
