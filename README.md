@@ -2,7 +2,7 @@
 
 Fizika kurslarining interaktiv dars sayti, özbek (isloh qilingan lotin alifbosi) va ingliz tillarida.
 
-Sayt: https://yovkochevpakhlavon.github.io/TheoreticalPhysics/
+Sayt: https://ilmmaydoni.uz/
 
 - `index.html`, `bosh/`: boş sahifa, bölimlarga eşiklar.
 - `umumiy/`: umumiy fizika bölimi. `video/`: video darslar.
